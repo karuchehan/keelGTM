@@ -156,6 +156,32 @@
       shared.uRectCount.value = n;
     }
 
+    // How much of the keel sits under copy (0 none, 1 all). The keel dims as one piece,
+    // so a line of text crossing it never paints a dark band across it.
+    var keelBox = null, corner = null;
+    function keelCover() {
+      if (!keelBox) {
+        ship.keel.geometry.computeBoundingBox();
+        keelBox = ship.keel.geometry.boundingBox;
+        corner = new THREE.Vector3();
+      }
+      ride.updateMatrixWorld(true);
+      var wpp = view.worldPerPx, x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
+      for (var i = 0; i < 8; i++) {
+        corner.set(i & 1 ? keelBox.max.x : keelBox.min.x, i & 2 ? keelBox.max.y : keelBox.min.y, i & 4 ? keelBox.max.z : keelBox.min.z)
+          .applyMatrix4(ship.keel.matrixWorld);
+        var sx = view.w / 2 + corner.x / wpp, sy = view.h / 2 - corner.y / wpp;
+        if (sx < x0) x0 = sx; if (sx > x1) x1 = sx; if (sy < y0) y0 = sy; if (sy > y1) y1 = sy;
+      }
+      var area = Math.max(1, (x1 - x0) * (y1 - y0)), sum = 0, r = shared.uRects.value;
+      for (i = 0; i < shared.uRectCount.value; i++) {
+        var w = Math.min(x1, r[i].z) - Math.max(x0, r[i].x), h = Math.min(y1, r[i].w) - Math.max(y0, r[i].y);
+        if (w > 0 && h > 0) sum += w * h;
+      }
+      var k = clamp(sum / area / 0.22, 0, 1);
+      return k * k * (3 - 2 * k);
+    }
+
     // ── Frame ────────────────────────────────────────────────────────────
     var J = {};
     var s = {
@@ -242,6 +268,8 @@
       ku.uLight.value = f.quality;
 
       readCopy(px, py);
+      var kc = keelCover();
+      ku.uCover.value = dt > 0 ? ease(ku.uCover.value, kc, dt, 0.28) : kc;
       return true;
     }
 

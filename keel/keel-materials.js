@@ -65,7 +65,7 @@
       uniforms: {
         uRes: shared.uRes, uDpr: shared.uDpr, uTime: shared.uTime,
         uRects: shared.uRects, uRectCount: shared.uRectCount, uFeather: shared.uFeather,
-        uUnitW: { value: 1 }, uWaterY: { value: 0 }, uTravel: { value: 0 }, uFade: { value: 1 }, uLight: { value: 1 }
+        uUnitW: { value: 1 }, uWaterY: { value: 0 }, uTravel: { value: 0 }, uFade: { value: 1 }, uLight: { value: 1 }, uCover: { value: 0 }
       },
       vertexShader: [
         'varying vec3 vN; varying vec3 vV; varying vec3 vW;',
@@ -80,7 +80,7 @@
       fragmentShader: [
         'precision highp float;',
         'uniform vec2 uRes; uniform float uDpr; uniform float uTime;',
-        'uniform float uUnitW; uniform float uWaterY; uniform float uTravel; uniform float uFade; uniform float uLight;',
+        'uniform float uUnitW; uniform float uWaterY; uniform float uTravel; uniform float uFade; uniform float uLight; uniform float uCover;',
         'varying vec3 vN; varying vec3 vV; varying vec3 vW;',
         KEEL.GLSL_COVER, KEEL.GLSL_CAUSTIC, KEEL.GLSL_PAGE_PX,
         'void main() {',
@@ -101,7 +101,7 @@
         '  col += spec * 0.22 + fres * 0.14;',
         '  col *= 0.97;',
         '  col = min(col, vec3(0.945, 0.938, 0.92));',
-        '  float a = uFade * mix(1.0, 0.13, cover(pagePx()));',
+        '  float a = uFade * mix(1.0, 0.13, uCover);',                              // whole keel dims as one, never in bands
         '  gl_FragColor = vec4(col * a, a);',
         '}'
       ].join('\n')
@@ -113,6 +113,8 @@
         side: THREE.DoubleSide,
         depthTest: false,
         depthWrite: false,
+        blendEquation: THREE.MaxEquation,          // overlapping shells never pile up into a grey haze
+        blendEquationAlpha: THREE.MaxEquation,
         vertexShader: [
           'varying vec3 vN; varying vec3 vP;',
           'void main() {',
@@ -162,9 +164,9 @@
 
     return {
       keel: keel,
-      hull: ghost(0.014, 0.6, 2.6),
-      cabin: ghost(0.02, 0.6, 2.4),
-      glass: ghost(0.055, 0.2, 1.6),
+      hull: ghost(0.0, 0.85, 5.5),
+      cabin: ghost(0.0, 0.85, 5.0),
+      glass: ghost(0.012, 0.3, 4.0),
       spar: ghost(0.42, 0.3, 1.0),
       ghostLayer: ghostLayer
     };
