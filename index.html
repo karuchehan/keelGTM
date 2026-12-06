@@ -1272,6 +1272,79 @@
       margin: 4px 0;
     }
 
+
+    /* Process cards: clear step label + deliverables */
+    .stack-step {
+      align-self: flex-start;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: #ff5930;
+      border: 1px solid rgba(255,89,48,0.45);
+      border-radius: 999px;
+      padding: 6px 14px;
+    }
+    .stack-card h3 { font-weight: 700; font-size: clamp(2.6rem, 4.4vw, 4.2rem); letter-spacing: -0.02em; color: #ff5930; }
+    .stack-card .stack-step-num { color: rgba(225,223,219,0.12); filter: blur(1.5px); }
+    .stack-card-left p { font-size: 1.1rem; color: rgba(225,223,219,0.78); max-width: 440px; }
+    .deliver-panel { padding: 28px; background: rgba(225,223,219,0.045); border-color: rgba(225,223,219,0.12); }
+    .deliver-label {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: #e1dfdb;
+      margin-bottom: 18px;
+    }
+    .mini-step-card.deliver-item {
+      background: none;
+      border: none;
+      border-radius: 0;
+      padding: 12px 0;
+      align-items: flex-start;
+      gap: 14px;
+      font-size: 1rem;
+      line-height: 1.5;
+      color: rgba(225,223,219,0.9);
+      border-bottom: 1px solid rgba(225,223,219,0.07);
+    }
+    .deliver-check {
+      flex-shrink: 0;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #ff5930;
+      color: #291001;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 1px;
+    }
+    .deliver-part {
+      margin-top: 18px;
+      font-size: 0.95rem;
+      line-height: 1.6;
+      color: rgba(225,223,219,0.7);
+    }
+    .deliver-part span {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: #ff5930;
+      margin-bottom: 4px;
+    }
+    @media (max-width: 768px) {
+      .stack-card h3 { font-size: clamp(2.2rem, 10vw, 2.8rem); }
+      .stack-card-left p { font-size: 1rem; }
+      .deliver-panel { padding: 22px; }
+      .stack-stage .stack-card-right { padding-right: 0; }
+      .stack-stage .deliver-panel { max-width: none; }
+      .mini-step-card.deliver-item { font-size: 0.95rem; }
+    }
+
     @media (max-width: 768px) {
       .stack-card-inner { padding: 2rem 1.5rem; grid-template-columns: 1fr; gap: 24px; min-height: auto; }
       .stack-card-right { padding-right: 1.5rem; }
@@ -2216,26 +2289,15 @@
           <div class="stack-card-inner">
             <div class="stack-card-left">
               <span class="stack-step-num">01</span>
-              <h3>Audit.</h3>
-              <p>I start with a short audit of your tools, data and processes. I find where the hours go and recommend the first build. No strategy deck.</p>
-              <div class="stack-tags">
-                <span>Process Mapping</span>
-                <span>Tool Review</span>
-                <span>Build Plan</span>
-              </div>
+              <h3>Audit</h3>
+              <p>A short review of your tools, data and processes. I find where your team loses the most time and pick the first thing to build.</p>
             </div>
             <div class="stack-card-right">
-              <div class="process-panel">
-                <div class="process-panel-label">The Audit</div>
-                <div class="mini-step-card"><span class="mini-step-num">01</span><span class="mini-step-label">Team Interviews</span></div>
-                <div class="mini-step-arrow">↓</div>
-                <div class="mini-step-card"><span class="mini-step-num">02</span><span class="mini-step-label">Process Map</span></div>
-                <div class="mini-step-arrow">↓</div>
-                <div class="mini-step-card"><span class="mini-step-num">03</span><span class="mini-step-label">Time Sinks Found</span></div>
-                <div class="mini-step-arrow">↓</div>
-                <div class="mini-step-card"><span class="mini-step-num">04</span><span class="mini-step-label">First Build Chosen</span></div>
-                <div class="mini-step-arrow">↓</div>
-                <div class="mini-step-card"><span class="mini-step-num">05</span><span class="mini-step-label">Plan Approved</span></div>
+              <div class="process-panel deliver-panel">
+                <div class="deliver-label">What you get</div>
+                <div class="mini-step-card deliver-item"><span class="deliver-check"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2.5 6.2l2.3 2.3 4.7-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>A clear map of where the hours go</span></div>
+                <div class="mini-step-card deliver-item"><span class="deliver-check"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2.5 6.2l2.3 2.3 4.7-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>The manual work worth fixing, in order</span></div>
+                <div class="mini-step-card deliver-item"><span class="deliver-check"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2.5 6.2l2.3 2.3 4.7-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>A plan for the first build. No strategy deck.</span></div>
               </div>
             </div>
           </div>
@@ -2245,27 +2307,15 @@
           <div class="stack-card-inner">
             <div class="stack-card-left">
               <span class="stack-step-num">02</span>
-              <h3>Build.</h3>
+              <h3>Build</h3>
               <p>I build on the tools you already use. Your team tests it on real work before it goes live.</p>
-              <div class="stack-tags">
-                <span>Automation</span>
-                <span>AI Agents</span>
-                <span>Internal Tools</span>
-                <span>Dashboards</span>
-              </div>
             </div>
             <div class="stack-card-right">
-              <div class="process-panel">
-                <div class="process-panel-label">The Build</div>
-                <div class="mini-step-card"><span class="mini-step-num">01</span><span class="mini-step-label">First Version</span></div>
-                <div class="mini-step-arrow">↓</div>
-                <div class="mini-step-card"><span class="mini-step-num">02</span><span class="mini-step-label">Tested On Real Work</span></div>
-                <div class="mini-step-arrow">↓</div>
-                <div class="mini-step-card"><span class="mini-step-num">03</span><span class="mini-step-label">Team Feedback</span></div>
-                <div class="mini-step-arrow">↓</div>
-                <div class="mini-step-card"><span class="mini-step-num">04</span><span class="mini-step-label">Final Build</span></div>
-                <div class="mini-step-arrow">↓</div>
-                <div class="mini-step-card"><span class="mini-step-num">05</span><span class="mini-step-label">Live</span></div>
+              <div class="process-panel deliver-panel">
+                <div class="deliver-label">What you get</div>
+                <div class="mini-step-card deliver-item"><span class="deliver-check"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2.5 6.2l2.3 2.3 4.7-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>AI agents, automations, internal tools or dashboards</span></div>
+                <div class="mini-step-card deliver-item"><span class="deliver-check"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2.5 6.2l2.3 2.3 4.7-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Tested on real work, not demo data</span></div>
+                <div class="mini-step-card deliver-item"><span class="deliver-check"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2.5 6.2l2.3 2.3 4.7-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Simple docs for every system</span></div>
               </div>
             </div>
           </div>
@@ -2275,24 +2325,15 @@
           <div class="stack-card-inner">
             <div class="stack-card-left">
               <span class="stack-step-num">03</span>
-              <h3>Run.</h3>
-              <p>I train your team and hand over the docs. Keep me on month to month, or run it yourselves. You own everything.</p>
-              <div class="stack-tags">
-                <span>Team Training</span>
-                <span>Documentation</span>
-                <span>You Own It</span>
-              </div>
+              <h3>Run</h3>
+              <p>I train your team and hand it over. Keep me on to run and improve it, or take it in house.</p>
             </div>
             <div class="stack-card-right">
-              <div class="process-panel">
-                <div class="process-panel-label">Run Or Hand Off</div>
-                <div class="mini-step-card"><span class="mini-step-num">01</span><span class="mini-step-label">Team Training</span></div>
-                <div class="mini-step-arrow">↓</div>
-                <div class="mini-step-card"><span class="mini-step-num">02</span><span class="mini-step-label">Full Documentation</span></div>
-                <div class="mini-step-arrow">↓</div>
-                <div class="mini-step-card"><span class="mini-step-num">03</span><span class="mini-step-label">Monthly Support</span></div>
-                <div class="mini-step-arrow">↓</div>
-                <div class="mini-step-card"><span class="mini-step-num">04</span><span class="mini-step-label">You Own It</span></div>
+              <div class="process-panel deliver-panel">
+                <div class="deliver-label">What you get</div>
+                <div class="mini-step-card deliver-item"><span class="deliver-check"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2.5 6.2l2.3 2.3 4.7-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Team training, including AI tools like Claude</span></div>
+                <div class="mini-step-card deliver-item"><span class="deliver-check"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2.5 6.2l2.3 2.3 4.7-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Monthly support and improvements, if you want it</span></div>
+                <div class="mini-step-card deliver-item"><span class="deliver-check"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2.5 6.2l2.3 2.3 4.7-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Full ownership of everything I build</span></div>
               </div>
             </div>
           </div>
