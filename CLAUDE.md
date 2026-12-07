@@ -121,3 +121,30 @@ These rules apply to every single piece of copy written anywhere in this project
 - **Specificity over vagueness.** "250 prospects validated in one run" not "fast results." "ICP-matched account list" not "targeted leads."
 - **Headlines are statements, not questions.** Never write a headline as a question.
 - **One idea per sentence.** If a sentence has two ideas, split it into two sentences.
+
+## Build quality rules (All Code Is Slop)
+
+Source: Lauren Tan, "All Code Is Slop (Except Mine)". Same rules live in each operator's `~/.claude/CLAUDE.md`; this copy makes them travel with the repo.
+
+**Trust order: push every check as high up this list as it will go.**
+1. Codebase: change the API, structure or folder layout so the mistake can't be written.
+2. Static checks: types, lint rules, tests, CI. Deterministic, run every time.
+3. Verification: run the real thing and capture proof (screenshot, output, log).
+4. Prose: rules and skills, only for calls that still need judgment.
+5. Human review: last resort.
+
+**Before calling a change done**
+- Run this repo's gates (typecheck, lint, tests, build) and report the real output. Never call a change done on a red gate.
+- Verify behaviour, not just compilation: drive the feature that was asked for and show evidence. If it can't be verified, say so.
+- Restate the expected behaviour in one line and compare it with what was observed.
+
+**When the operator corrects the agent**
+- Fix the instance, then propose the lint rule, type, test or API change that stops it recurring. Add it to this repo.
+- Write a prose rule only when no check can catch it.
+
+**Code is memory: don't plant bad patterns**
+- No workarounds that hide a design problem (`setTimeout(…, 0)`, blanket try/catch, `as any`, `eslint-disable`, blind retries). Fix the cause or flag it.
+- No comments that justify a workaround; the next agent copies whatever the code shows.
+- Copy good patterns only. When a bad pattern is spreading, flag it for cleanup.
+- Comments only where intent isn't obvious from the code.
+- No unsolicited Markdown files unless asked or this repo's rules require them.
