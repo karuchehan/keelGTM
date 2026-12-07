@@ -25,7 +25,7 @@
   // Things the ship must never fight with. Cards and controls count as a whole box,
   // text counts only where the letters actually are.
   var BOXES = '.nav-inner, .hero-pill, .hero-form, .hero-chips, .hero-watch, .hero-social-proof, ' +
-    '.problem-header-card, .problem-col-track-wrap, .offering-card, .craft-card, .stack-stage, ' +
+    '.problem-header-card, .problem-col-track-wrap, .wib-stage, .wib-head, .wib-list, .craft-card, .stack-stage, ' +
     '.marquee-track, .team-card, .about-copy, .btn-cta, .footer-inner';
   var TEXT = '.hero h1, .hero > p, .section-label, .section h2, #cta p';
   var MAX_RECTS = 16;

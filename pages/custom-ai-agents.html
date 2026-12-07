@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Custom AI Agents | keelGTM</title>
+  <meta name="description" content="Custom AI agents for Australian B2B teams. The repetitive research and admin, done for you.">
+  <link rel="icon" href="../assets/logos/2.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+  <style>
+    :root {
+      --bg: #291001;
+      --cream: #e1dfdb;
+      --orange: #ff5930;
+      --border: rgba(225,223,219,0.08);
+    }
+
+    * { margin:0; padding:0; box-sizing:border-box; -webkit-user-select:none; user-select:none; }
+    html { overflow-x:hidden; scroll-behavior:smooth; }
+    body { background:#291001; color:#e1dfdb; font-family:'Inter',sans-serif; overflow-x:hidden; }
+
+    /* Grain texture */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      opacity: 0.038;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='256'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='256' height='256' filter='url(%23n)'/%3E%3C/svg%3E");
+      background-repeat: repeat;
+      background-size: 180px 180px;
+    }
+
+    /* Wave background */
+    #wave-bg {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+      background: #291001;
+    }
+    #wave-svg {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    #wave-svg path {
+      fill: none;
+      stroke-width: 0.8;
+    }
+
+    /* Progress bar */
+    #progress-bar {
+      position:fixed;
+      top:0; left:0;
+      height:2px;
+      width:0%;
+      background:#ff5930;
+      box-shadow:0 0 10px rgba(255,89,48,0.6);
+      z-index:10000;
+      transition:width 0.1s linear;
+    }
+
+    /* NAV */
+    #navbar {
+      position:fixed;
+      top:16px; left:50%;
+      transform:translateX(-50%);
+      width:calc(100% - 48px);
+      max-width:1100px;
+      z-index:1000;
+      transition:background 0.3s ease, box-shadow 0.3s ease;
+      background:rgba(41,16,1,0.7);
+      backdrop-filter:blur(20px);
+      -webkit-backdrop-filter:blur(20px);
+      border:1px solid rgba(225,223,219,0.12);
+      border-radius:999px;
+    }
+    .nav-inner {
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      padding:0 8px 0 20px;
+      height:64px;
+      position:relative;
+    }
+    .nav-logo { display:flex; align-items:center; text-decoration:none; }
+    .nav-links {
+      display:flex;
+      gap:32px;
+      position:absolute;
+      left:50%;
+      transform:translateX(-50%);
+    }
+    .nav-links a {
+      font-size:13px;
+      font-weight:500;
+      color:rgba(225,223,219,0.6);
+      text-decoration:none;
+      transition:color 0.2s;
+    }
+    .nav-links a:hover { color:#e1dfdb; }
+    .btn-nav {
+      background:#e1dfdb;
+      color:#291001;
+      font-family:'Inter',sans-serif;
+      font-size:13px;
+      font-weight:600;
+      padding:10px 22px;
+      border-radius:999px;
+      text-decoration:none;
+      transition:background 0.2s, transform 0.2s;
+      white-space:nowrap;
+    }
+    .btn-nav:hover { background:#fff; transform:translateY(-1px); }
+    #navbar.scrolled {
+      background:rgba(41,16,1,0.96);
+      box-shadow:0 8px 32px rgba(0,0,0,0.4);
+    }
+
+    /* HERO */
+    .hero {
+      position:relative;
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      padding:0 6vw;
+      padding-top:110px;
+      z-index:2;
+      overflow:hidden;
+    }
+    .hero-content { max-width:58%; position:relative; z-index:2; }
+    .hero-label {
+      display:block;
+      font-size:11px;
+      font-weight:600;
+      text-transform:uppercase;
+      letter-spacing:0.16em;
+      color:#ff5930;
+      margin-bottom:2rem;
+    }
+    .hero h1 {
+      font-family:'Playfair Display',serif;
+      font-size:clamp(4rem,7vw,8.5rem);
+      line-height:1.02;
+      letter-spacing:-0.03em;
+      color:#e1dfdb;
+      margin-bottom:2rem;
+    }
+    .hero h1 em { color:#ff5930; font-style:italic; }
+    .hero p {
+      font-size:clamp(1rem,1.3vw,1.15rem);
+      line-height:1.75;
+      color:rgba(225,223,219,0.65);
+      max-width:460px;
+      margin-bottom:2.5rem;
+    }
+
+    /* Playbook Hero */
+    .playbook-hero {
+      min-height: 48vh;
+      padding-top: 140px;
+      padding-bottom: 6vh;
+      justify-content: flex-start;
+      align-items: flex-start;
+      padding-right: 0;
+    }
+    .playbook-hero h1 { font-size: clamp(3rem, 6vw, 7rem); }
+
+    /* SECTIONS */
+    .section {
+      padding:12vh 6vw;
+      border-top:1px solid rgba(225,223,219,0.08);
+      position:relative;
+      z-index:2;
+    }
+    .section-inner { max-width:1200px; margin:0 auto; }
+    .section-label {
+      display:block;
+      font-size:11px;
+      font-weight:600;
+      text-transform:uppercase;
+      letter-spacing:0.16em;
+      color:rgba(225,223,219,0.35);
+      margin-bottom:1.2rem;
+    }
+    .section h2 {
+      font-family:'Playfair Display',serif;
+      font-size:clamp(2.5rem,5vw,5.5rem);
+      line-height:1.08;
+      letter-spacing:-0.025em;
+      color:#e1dfdb;
+      margin-bottom:7vh;
+    }
+
+    /* COLLECTIONS SECTION */
+    .collections {
+      padding: 6vh 6vw;
+      border-top: 1px solid rgba(225,223,219,0.08);
+      position: relative;
+      z-index: 2;
+    }
+    .collections-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .collection-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 40px 0;
+      border-top: 1px solid rgba(225,223,219,0.08);
+      text-decoration: none;
+      color: inherit;
+      transition: background 0.25s ease;
+      cursor: pointer;
+    }
+
+    .collection-item:hover {
+      background: rgba(255,89,48,0.02);
+    }
+
+    .collection-left {
+      flex: 1;
+    }
+
+    .collection-label {
+      font-size: 10px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: #ff5930;
+      margin-bottom: 0.8rem;
+      display: block;
+    }
+
+    .collection-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 3vw, 3.2rem);
+      color: #e1dfdb;
+      line-height: 1.1;
+      margin-bottom: 0.8rem;
+      transition: color 0.25s ease;
+    }
+
+    .collection-item:hover .collection-title {
+      color: #fff;
+    }
+
+    .collection-descriptor {
+      font-size: 0.9rem;
+      color: rgba(225,223,219,0.45);
+      line-height: 1.6;
+      max-width: 600px;
+    }
+
+    .collection-right {
+      display: flex;
+      align-items: center;
+      gap: 60px;
+      margin-left: 40px;
+    }
+
+    .collection-count {
+      text-align: right;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: rgba(225,223,219,0.25);
+      line-height: 1.6;
+    }
+
+    .collection-count-sub {
+      font-size: 9px;
+      letter-spacing: 0.14em;
+    }
+
+    .collection-arrow {
+      font-size: 1.2rem;
+      color: rgba(225,223,219,0.25);
+      transition: color 0.25s ease;
+    }
+
+    .collection-item:hover .collection-arrow {
+      color: #ff5930;
+    }
+
+    /* FOOTER */
+    footer {
+      padding:2.5rem 6vw;
+      border-top:1px solid rgba(225,223,219,0.08);
+      position:relative;
+      z-index:2;
+    }
+    .footer-inner {
+      max-width:1200px;
+      margin:0 auto;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      flex-wrap:wrap;
+      gap:1rem;
+    }
+    .footer-tagline {
+      font-family:'Playfair Display',serif;
+      font-style:italic;
+      font-size:0.95rem;
+      color:rgba(225,223,219,0.3);
+    }
+    .orange-dot { color:#ff5930; }
+    .footer-links { display:flex; gap:2rem; }
+    .footer-links a {
+      font-size:12px;
+      font-weight:500;
+      text-transform:uppercase;
+      letter-spacing:0.08em;
+      color:rgba(225,223,219,0.35);
+      text-decoration:none;
+      transition:color 0.2s;
+    }
+    .footer-links a:hover { color:#e1dfdb; }
+
+
+    /* NAV DROPDOWN */
+    .nav-drop { position:relative; }
+    .nav-drop > button {
+      font:500 13px 'Inter',sans-serif; color:rgba(225,223,219,0.6); background:none; border:0; cursor:pointer;
+      display:flex; align-items:center; gap:6px; padding:0;
+    }
+    .nav-drop > button:hover, .nav-drop.open > button { color:#e1dfdb; }
+    .nav-drop > button svg { transition:transform .2s; }
+    .nav-drop.open > button svg { transform:rotate(180deg); }
+    .nav-menu {
+      position:absolute; top:calc(100% + 22px); left:50%; transform:translate(-50%,6px);
+      min-width:270px; padding:10px; border-radius:16px;
+      background:rgba(41,16,1,0.97); border:1px solid rgba(225,223,219,0.12);
+      box-shadow:0 20px 50px rgba(0,0,0,0.5);
+      opacity:0; visibility:hidden; transition:opacity .2s, transform .2s, visibility .2s;
+    }
+    .nav-drop.open .nav-menu { opacity:1; visibility:visible; transform:translate(-50%,0); }
+    .nav-menu a { display:block; white-space:nowrap; padding:10px 14px; border-radius:10px; font-size:14px; color:rgba(225,223,219,0.75) !important; }
+    .nav-menu a:hover { background:rgba(225,223,219,0.06); color:#e1dfdb !important; }
+    .nav-menu a.current { color:#ff5930 !important; }
+
+    /* SERVICE PAGE */
+    .svc { padding:140px 6vw 10vh; position:relative; z-index:2; }
+    .svc-card {
+      max-width:1100px; margin:0 auto; padding:56px 56px 48px;
+      border:1px solid rgba(225,223,219,0.1); border-radius:20px;
+      background:rgba(255,255,255,0.02);
+      backdrop-filter:blur(4px); -webkit-backdrop-filter:blur(4px);
+    }
+    .svc-label { display:block; font-size:11px; font-weight:600; text-transform:uppercase; letter-spacing:0.16em; color:#ff5930; margin-bottom:1rem; }
+    .svc-head { display:flex; align-items:flex-end; justify-content:space-between; gap:32px; flex-wrap:wrap; }
+    .svc h1 { font-family:'Playfair Display',serif; font-size:clamp(2.8rem,5.5vw,5rem); line-height:1.02; letter-spacing:-0.025em; color:#e1dfdb; margin-bottom:0.9rem; }
+    .svc h1 em { color:#ff5930; font-style:italic; }
+    .svc-line { font-size:1.05rem; line-height:1.6; color:rgba(225,223,219,0.78); max-width:520px; }
+    .btn-cta {
+      display:inline-flex; align-items:center; gap:8px; background:#e1dfdb; color:#291001;
+      font-size:14px; font-weight:600; padding:16px 28px; border-radius:999px; text-decoration:none;
+      transition:background .2s, transform .2s; white-space:nowrap;
+    }
+    .btn-cta:hover { background:#fff; transform:translateY(-2px); }
+
+    /* DETAILS */
+    .svc-cols { display:grid; grid-template-columns:1fr 1fr; gap:56px; }
+    .svc-cols h2 { font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:0.16em; color:#ff5930; margin-bottom:14px; font-family:'Inter',sans-serif; }
+    .svc-cols p { font-size:1.05rem; line-height:1.75; color:rgba(225,223,219,0.78); }
+    .svc-get { max-width:1100px; margin:8vh auto 0; }
+    .svc-get h2 { font-family:'Playfair Display',serif; font-size:clamp(2rem,3.6vw,3.2rem); color:#e1dfdb; margin-bottom:28px; letter-spacing:-0.02em; }
+    .svc-get h2 em { color:#ff5930; font-style:italic; }
+    .get-list { display:grid; grid-template-columns:1fr 1fr; gap:0 48px; }
+    .get-item { display:flex; gap:14px; align-items:flex-start; padding:16px 0; border-bottom:1px solid rgba(225,223,219,0.08); font-size:1.02rem; line-height:1.55; color:rgba(225,223,219,0.88); }
+    .chk { flex-shrink:0; width:22px; height:22px; border-radius:50%; background:#ff5930; color:#291001; display:inline-flex; align-items:center; justify-content:center; margin-top:1px; }
+    .svc-end { max-width:1100px; margin:10vh auto 0; text-align:center; }
+    .svc-end h2 { font-family:'Playfair Display',serif; font-size:clamp(2.2rem,4.5vw,4rem); color:#e1dfdb; letter-spacing:-0.025em; margin-bottom:2rem; line-height:1.1; }
+    .svc-end h2 em { color:#ff5930; font-style:italic; }
+
+    @media (max-width: 768px) {
+      .svc { padding:110px 16px 8vh; }
+      .svc-card { padding:32px 22px 28px; }
+      .svc-head .btn-cta { width:100%; justify-content:center; }
+      .svc-cols, .get-list { grid-template-columns:1fr; gap:28px; }
+      .get-list { gap:0; }
+    }
+    /* CHART: the route is a sea chart. The keel sails it, lighting each waypoint. */
+    .chart {
+      position:relative; margin:44px 0 40px; padding:56px 8px 48px;
+      border-top:1px solid rgba(225,223,219,0.1); border-bottom:1px solid rgba(225,223,219,0.1);
+      background-image:
+        linear-gradient(rgba(225,223,219,0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(225,223,219,0.035) 1px, transparent 1px);
+      background-size:56px 56px; background-position:center;
+    }
+    .route { position:absolute; inset:0; width:100%; height:100%; overflow:visible; pointer-events:none; }
+    .route path { fill:none; stroke-linecap:round; }
+    .route-plan { stroke:rgba(225,223,219,0.22); stroke-width:1.5; stroke-dasharray:2 7; }
+    .route-wake { stroke:#ff5930; stroke-width:2; filter:drop-shadow(0 0 6px rgba(255,89,48,0.6)); }
+    .vessel {
+      position:absolute; left:0; top:0; width:34px; height:auto; z-index:3; pointer-events:none;
+      filter:drop-shadow(0 4px 8px rgba(0,0,0,0.6)); opacity:0; transition:opacity .4s;
+    }
+    .chart.sailing .vessel { opacity:1; }
+    .wps { position:relative; z-index:2; display:flex; justify-content:space-between; align-items:flex-start; }
+    .wp { width:150px; display:flex; flex-direction:column; align-items:center; text-align:center; gap:16px; }
+    .wp { margin-top:var(--dy,0px); }
+    .wp-mark { position:relative; width:88px; height:88px; }
+    .ring { position:absolute; inset:0; width:100%; height:100%; stroke:rgba(225,223,219,0.25); stroke-width:1.2; transition:stroke .5s; }
+    .wp.on .ring { stroke:rgba(255,89,48,0.75); animation:turn 24s linear infinite; }
+    @keyframes turn { to { transform:rotate(360deg); } }
+    .wp-core {
+      position:absolute; inset:15px; border-radius:50%;
+      display:flex; align-items:center; justify-content:center; gap:4px;
+      background:#2f1405; border:1px solid rgba(225,223,219,0.14);
+      transition:border-color .5s, box-shadow .5s, background .5s;
+    }
+    .wp.on .wp-core { border-color:rgba(255,89,48,0.7); background:#3a1806; box-shadow:0 0 0 5px rgba(255,89,48,0.08), 0 0 26px rgba(255,89,48,0.28); }
+    .wp-core svg.ico { width:26px; height:26px; stroke:rgba(225,223,219,0.45); fill:none; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; transition:stroke .5s; }
+    .wp.on .wp-core svg.ico { stroke:#ff5930; }
+    .wp-core img { width:20px; height:20px; object-fit:contain; border-radius:4px; opacity:.5; transition:opacity .5s; }
+    .wp.on .wp-core img { opacity:1; }
+    .wp-txt { display:flex; flex-direction:column; gap:4px; }
+    .wp-num { font-size:11px; font-weight:700; letter-spacing:0.14em; color:rgba(255,89,48,0.55); transition:color .5s; }
+    .wp.on .wp-num { color:#ff5930; }
+    .wp-title { font-size:15px; font-weight:600; color:rgba(225,223,219,0.78); }
+    .wp-sub { font-size:13px; color:rgba(225,223,219,0.5); }
+
+    @media (max-width: 900px) {
+      .chart { padding:28px 0 28px 4px; background-size:40px 40px; }
+      .wps { flex-direction:column; gap:34px; }
+      .wp { width:auto; flex-direction:row; text-align:left; gap:18px; }
+      .wp { margin-top:0; margin-left:calc(var(--dy,0px) * 0.4); }
+      .wp-mark { width:72px; height:72px; flex-shrink:0; }
+      .wp-core { inset:12px; }
+      .wp-core svg.ico { width:22px; height:22px; }
+      .wp-core img { width:16px; height:16px; }
+      .vessel { width:28px; }
+    }
+    @media (prefers-reduced-motion: reduce) { .wp.on .ring { animation:none; } }
+
+    /* MOBILE */
+    @media (max-width: 768px) {
+      .nav-links { display:none; }
+      .nav-inner { padding:0 8px 0 16px; }
+      .hero { flex-direction:column; justify-content:center; padding:0 6vw; padding-top:100px; }
+      .hero-content { max-width:100%; }
+      .playbook-hero { padding-top: 100px; }
+      .collection-right {
+        gap: 24px;
+        margin-left: 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="progress-bar"></div>
+
+  <div id="wave-bg">
+    <svg id="wave-svg" xmlns="http://www.w3.org/2000/svg"></svg>
+  </div>
+
+  <nav id="navbar">
+    <div class="nav-inner">
+      <a href="../index.html" class="nav-logo">
+        <img src="../assets/logos/1.svg" alt="keelGTM" height="24" width="auto">
+      </a>
+      <div class="nav-links">
+        <a href="../index.html">Home</a>
+        <div class="nav-drop">
+          <button type="button" aria-expanded="false">What I Build <svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M2 3.5l3 3 3-3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <div class="nav-menu">
+            <a href="forward-deployed-gtm-engineering.html">Forward-deployed GTM engineering</a>
+            <a href="tam-mapping.html">TAM mapping</a>
+            <a href="outbound-systems.html">Outbound systems</a>
+            <a href="crm-build.html">CRM build and cleanup</a>
+            <a href="custom-ai-agents.html" class="current">Custom AI agents</a>
+            <a href="live-reporting.html">Live reporting</a>
+          </div>
+        </div>
+        <a href="playbook.html">Playbook</a>
+      </div>
+      <a href="https://cal.com/chehan-karunaratne/30min" class="btn-nav" target="_blank">Book a Call</a>
+    </div>
+  </nav>
+
+  <main class="svc">
+    <div class="svc-card">
+      <span class="svc-label">What I build</span>
+      <div class="svc-head">
+        <div>
+          <h1>Custom <em>AI agents</em></h1>
+          <p class="svc-line">AI agents that do the repetitive research and admin, with a person approving what matters.</p>
+        </div>
+        <a href="https://cal.com/chehan-karunaratne/30min" class="btn-cta" target="_blank">Book a Call &rarr;</a>
+      </div>
+      <div class="chart" data-auto>
+        <svg class="route" aria-hidden="true"><path class="route-plan"/><path class="route-wake"/></svg>
+        <img class="vessel" src="../assets/logos/2.svg" alt="" aria-hidden="true">
+        <div class="wps">
+          <div class="wp" style="--dy:30px">
+            <div class="wp-mark"><svg class="ring" viewBox="0 0 100 100"><line x1="50" y1="12" x2="50" y2="6" transform="rotate(0.0 50 50)"/><line x1="50" y1="9" x2="50" y2="6" transform="rotate(7.5 50 50)"/><line x1="50" y1="9" x2="50" y2="6" transform="rotate(15.0 50 50)"/><line x1="50" y1="9" x2="50" y2="6" transform="rotate(22.5 50 50)"/><line x1="50" y1="12" x2="50" y2="6" transform="rotate(30.0 50 50)"/><line x1="50" y1="9" x2="50" y2="6" transform="rotate(37.5 50 50)"/><line x1="50" y1="9" x2="50" y2="6" transform="rotate(45.0 50 50)"/><line x1="50" y1="9" x2="50" y2="6" transform="rotate(52.5 50 50)"/><line x1="50" y1="12" x2="50" y2="6" transform="rotate(60.0 50 50)"/><line x1="50" y1="9" x2="50" y2="6" transform="rotate(67.5 50 50)"/><line x1="50" y1="9" x2="50" y2="6" transform="rotate(75.0 50 50)"/><line x1="50" y1="9" x2="50" y2="6" transform="rotate(82.5 50 50)"/><line x1="50" y1="12" x2="50" y2="6" transform="rotate(90.0 50 50)"/><line x1="50" y1="9" x2="50" y2="6" transform="rotate(97.5 50 50)"/><line x1="50" y1="9" x2="50" y2="6" transform="rotate(105.0 50 50)"/><line x1="50" y1="9" x2="50" y2="6" transform="rotate(112.5 50 50)"/><line x1="50" y1="12" x2="50" y2="6" transform="rotate(120.0 50 50)"/><line x1="50" y1="9" x2="50" y2="6" transform="rotate(127.5 50 50)"/><line x1="50" y1="9" x2="50" y2="6" transform="rotate(135.0 50 50)"/><line x1="50" y1="9" x2="50" y2="6" transform="rotate(142.5 50 50)"/><line x1="50" y1="12" x2="50" y2="6" transform="rotate(150.0 50 50)"/><line x1="50" y1="9" x2="50" y2="6" transform="rotate(157.5 50 50)"/><line x1="50" y1="9" x2="50" y2="6" transform="rotate(165.0 50 50)"/><line x1="50" y1="9" x2="50" y2="6" transform="rotate(172.5 50 50)"/><line x1="50" y1="12" x2="50" y2="6" transform="rotate(180.0 50 50)"/><line x1="50" y1="9" x2="50" y2="6" transform="rotate(187.5 50 50)"/><line x1="50" y1="9" x2="50" y2="6" transform="rotate(195.0 50 50)"/><line x1="50" y1="9" x2="50" y2="6" transform="rotate(202.5 50 50)"/><line x1="50" y1="12" x2="50" y2="6" transform="rotate(210.0 50 50)"/><line x1="50" y1="9" x2="50" y2="6" transform="rotate(217.5 50 50)"/><line x1="50" y1="9" x2="50" y2="6" transform="rotate(225.0 50 50)"/><line x1="50" y1="9" x2="50" y2="6" transform="rotate(232.5 50 50)"/><line x1="50" y1="12" x2="50" y2="6" transform="rotate(240.0 50 50)"/><line x1="50" y1="9" x2="50" y2="6" transform="rotate(247.5 50 50)"/><line x1="50" y1="9" x2="50" y2="6" transform="rotate(255.0 50 50)"/><line x1="50" y1="9" x2="50" y2="6" transform="rotate(262.5 50 50)"/><line x1="50" y1="12" x2="50" y2="6" transform="rotate(270.0 50 50)"/><line x1="50" y1="9" x2="50" y2="6" transform="rotate(277.5 50 50)"/><line x1="50" y1="9" x2="50" y2="6" transform="rotate(285.0 50 50)"/><line x1="50" y1="9" x2="50" y2="6" transform="rotate(292.5 50 50)"/><line x1="50" y1="12" x2="50" y2="6" transform="rotate(300.0 50 50)"/><line x1="50" y1="9" x2="50" y2="6" transform="rotate(307.5 50 50)"/><line x1="50" y1="9" x2="50" y2="6" transform="rotate(315.0 50 50)"/><line x1="50" y1="9" x2="50" y2="6" transform="rotate(322.5 50 50)"/><line x1="50" y1="12" x2="50" y2="6" transform="rotate(330.0 50 50)"/><line x1="50" y1="9" x2="50" y2="6" transform="rotate(337.5 50 50)"/><line x1="50" y1="9" x2="50" y2="6" transform="rotate(345.0 50 50)"/><line x1="50" y1="9" x2="50" y2="6" transform="rotate(352.5 50 50)"/></svg><span class="wp-core"><svg class="ico" viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/></svg></span></div>
+            <div class="wp-txt"><span class="wp-num">01</span><span class="wp-title">Trigger</span><span class="wp-sub">A new lead or task</span></div>
+          </div>
+          <div class="wp" style="--dy:96px">
+            <div class="wp-mark"><svg class="ring" viewBox="0 0 100 100"><line x1="50" y1="12" x2="50" y2="6" transform="rotate(0.0 50 50)"/><line x1="50" y1="9" x2="50" y2="6" transform="rotate(7.5 50 50)"/><line x1="50" y1="9" x2="50" y2="6" transform="rotate(15.0 50 50)"/><line x1="50" y1="9" x2="50" y2="6" transform="rotate(22.5 50 50)"/><line x1="50" y1="12" x2="50" y2="6" transform="rotate(30.0 50 50)"/><line x1="50" y1="9" x2="50" y2="6" transform="rotate(37.5 50 50)"/><line x1="50" y1="9" x2="50" y2="6" transform="rotate(45.0 50 50)"/><line x1="50" y1="9" x2="50" y2="6" transform="rotate(52.5 50 50)"/><line x1="50" y1="12" x2="50" y2="6" transform="rotate(60.0 50 50)"/><line x1="50" y1="9" x2="50" y2="6" transform="rotate(67.5 50 50)"/><line x1="50" y1="9" x2="50" y2="6" transform="rotate(75.0 50 50)"/><line x1="50" y1="9" x2="50" y2="6" transform="rotate(82.5 50 50)"/><line x1="50" y1="12" x2="50" y2="6" transform="rotate(90.0 50 50)"/><line x1="50" y1="9" x2="50" y2="6" transform="rotate(97.5 50 50)"/><line x1="50" y1="9" x2="50" y2="6" transform="rotate(105.0 50 50)"/><line x1="50" y1="9" x2="50" y2="6" transform="rotate(112.5 50 50)"/><line x1="50" y1="12" x2="50" y2="6" transform="rotate(120.0 50 50)"/><line x1="50" y1="9" x2="50" y2="6" transform="rotate(127.5 50 50)"/><line x1="50" y1="9" x2="50" y2="6" transform="rotate(135.0 50 50)"/><line x1="50" y1="9" x2="50" y2="6" transform="rotate(142.5 50 50)"/><line x1="50" y1="12" x2="50" y2="6" transform="rotate(150.0 50 50)"/><line x1="50" y1="9" x2="50" y2="6" transform="rotate(157.5 50 50)"/><line x1="50" y1="9" x2="50" y2="6" transform="rotate(165.0 50 50)"/><line x1="50" y1="9" x2="50" y2="6" transform="rotate(172.5 50 50)"/><line x1="50" y1="12" x2="50" y2="6" transform="rotate(180.0 50 50)"/><line x1="50" y1="9" x2="50" y2="6" transform="rotate(187.5 50 50)"/><line x1="50" y1="9" x2="50" y2="6" transform="rotate(195.0 50 50)"/><line x1="50" y1="9" x2="50" y2="6" transform="rotate(202.5 50 50)"/><line x1="50" y1="12" x2="50" y2="6" transform="rotate(210.0 50 50)"/><line x1="50" y1="9" x2="50" y2="6" transform="rotate(217.5 50 50)"/><line x1="50" y1="9" x2="50" y2="6" transform="rotate(225.0 50 50)"/><line x1="50" y1="9" x2="50" y2="6" transform="rotate(232.5 50 50)"/><line x1="50" y1="12" x2="50" y2="6" transform="rotate(240.0 50 50)"/><line x1="50" y1="9" x2="50" y2="6" transform="rotate(247.5 50 50)"/><line x1="50" y1="9" x2="50" y2="6" transform="rotate(255.0 50 50)"/><line x1="50" y1="9" x2="50" y2="6" transform="rotate(262.5 50 50)"/><line x1="50" y1="12" x2="50" y2="6" transform="rotate(270.0 50 50)"/><line x1="50" y1="9" x2="50" y2="6" transform="rotate(277.5 50 50)"/><line x1="50" y1="9" x2="50" y2="6" transform="rotate(285.0 50 50)"/><line x1="50" y1="9" x2="50" y2="6" transform="rotate(292.5 50 50)"/><line x1="50" y1="12" x2="50" y2="6" transform="rotate(300.0 50 50)"/><line x1="50" y1="9" x2="50" y2="6" transform="rotate(307.5 50 50)"/><line x1="50" y1="9" x2="50" y2="6" transform="rotate(315.0 50 50)"/><line x1="50" y1="9" x2="50" y2="6" transform="rotate(322.5 50 50)"/><line x1="50" y1="12" x2="50" y2="6" transform="rotate(330.0 50 50)"/><line x1="50" y1="9" x2="50" y2="6" transform="rotate(337.5 50 50)"/><line x1="50" y1="9" x2="50" y2="6" transform="rotate(345.0 50 50)"/><line x1="50" y1="9" x2="50" y2="6" transform="rotate(352.5 50 50)"/></svg><span class="wp-core"><img src="../assets/icons/claude.svg" alt="Claude"></span></div>
+            <div class="wp-txt"><span class="wp-num">02</span><span class="wp-title">Research</span><span class="wp-sub">Claude reads the sources</span></div>
+          </div>
+          <div class="wp" style="--dy:6px">
+            <div class="wp-mark"><svg class="ring" viewBox="0 0 100 100"><line x1="50" y1="12" x2="50" y2="6" transform="rotate(0.0 50 50)"/><line x1="50" y1="9" x2="50" y2="6" transform="rotate(7.5 50 50)"/><line x1="50" y1="9" x2="50" y2="6" transform="rotate(15.0 50 50)"/><line x1="50" y1="9" x2="50" y2="6" transform="rotate(22.5 50 50)"/><line x1="50" y1="12" x2="50" y2="6" transform="rotate(30.0 50 50)"/><line x1="50" y1="9" x2="50" y2="6" transform="rotate(37.5 50 50)"/><line x1="50" y1="9" x2="50" y2="6" transform="rotate(45.0 50 50)"/><line x1="50" y1="9" x2="50" y2="6" transform="rotate(52.5 50 50)"/><line x1="50" y1="12" x2="50" y2="6" transform="rotate(60.0 50 50)"/><line x1="50" y1="9" x2="50" y2="6" transform="rotate(67.5 50 50)"/><line x1="50" y1="9" x2="50" y2="6" transform="rotate(75.0 50 50)"/><line x1="50" y1="9" x2="50" y2="6" transform="rotate(82.5 50 50)"/><line x1="50" y1="12" x2="50" y2="6" transform="rotate(90.0 50 50)"/><line x1="50" y1="9" x2="50" y2="6" transform="rotate(97.5 50 50)"/><line x1="50" y1="9" x2="50" y2="6" transform="rotate(105.0 50 50)"/><line x1="50" y1="9" x2="50" y2="6" transform="rotate(112.5 50 50)"/><line x1="50" y1="12" x2="50" y2="6" transform="rotate(120.0 50 50)"/><line x1="50" y1="9" x2="50" y2="6" transform="rotate(127.5 50 50)"/><line x1="50" y1="9" x2="50" y2="6" transform="rotate(135.0 50 50)"/><line x1="50" y1="9" x2="50" y2="6" transform="rotate(142.5 50 50)"/><line x1="50" y1="12" x2="50" y2="6" transform="rotate(150.0 50 50)"/><line x1="50" y1="9" x2="50" y2="6" transform="rotate(157.5 50 50)"/><line x1="50" y1="9" x2="50" y2="6" transform="rotate(165.0 50 50)"/><line x1="50" y1="9" x2="50" y2="6" transform="rotate(172.5 50 50)"/><line x1="50" y1="12" x2="50" y2="6" transform="rotate(180.0 50 50)"/><line x1="50" y1="9" x2="50" y2="6" transform="rotate(187.5 50 50)"/><line x1="50" y1="9" x2="50" y2="6" transform="rotate(195.0 50 50)"/><line x1="50" y1="9" x2="50" y2="6" transform="rotate(202.5 50 50)"/><line x1="50" y1="12" x2="50" y2="6" transform="rotate(210.0 50 50)"/><line x1="50" y1="9" x2="50" y2="6" transform="rotate(217.5 50 50)"/><line x1="50" y1="9" x2="50" y2="6" transform="rotate(225.0 50 50)"/><line x1="50" y1="9" x2="50" y2="6" transform="rotate(232.5 50 50)"/><line x1="50" y1="12" x2="50" y2="6" transform="rotate(240.0 50 50)"/><line x1="50" y1="9" x2="50" y2="6" transform="rotate(247.5 50 50)"/><line x1="50" y1="9" x2="50" y2="6" transform="rotate(255.0 50 50)"/><line x1="50" y1="9" x2="50" y2="6" transform="rotate(262.5 50 50)"/><line x1="50" y1="12" x2="50" y2="6" transform="rotate(270.0 50 50)"/><line x1="50" y1="9" x2="50" y2="6" transform="rotate(277.5 50 50)"/><line x1="50" y1="9" x2="50" y2="6" transform="rotate(285.0 50 50)"/><line x1="50" y1="9" x2="50" y2="6" transform="rotate(292.5 50 50)"/><line x1="50" y1="12" x2="50" y2="6" transform="rotate(300.0 50 50)"/><line x1="50" y1="9" x2="50" y2="6" transform="rotate(307.5 50 50)"/><line x1="50" y1="9" x2="50" y2="6" transform="rotate(315.0 50 50)"/><line x1="50" y1="9" x2="50" y2="6" transform="rotate(322.5 50 50)"/><line x1="50" y1="12" x2="50" y2="6" transform="rotate(330.0 50 50)"/><line x1="50" y1="9" x2="50" y2="6" transform="rotate(337.5 50 50)"/><line x1="50" y1="9" x2="50" y2="6" transform="rotate(345.0 50 50)"/><line x1="50" y1="9" x2="50" y2="6" transform="rotate(352.5 50 50)"/></svg><span class="wp-core"><svg class="ico" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg></span></div>
+            <div class="wp-txt"><span class="wp-num">03</span><span class="wp-title">Draft</span><span class="wp-sub">Notes, emails or scores</span></div>
+          </div>
+          <div class="wp" style="--dy:64px">
+            <div class="wp-mark"><svg class="ring" viewBox="0 0 100 100"><line x1="50" y1="12" x2="50" y2="6" transform="rotate(0.0 50 50)"/><line x1="50" y1="9" x2="50" y2="6" transform="rotate(7.5 50 50)"/><line x1="50" y1="9" x2="50" y2="6" transform="rotate(15.0 50 50)"/><line x1="50" y1="9" x2="50" y2="6" transform="rotate(22.5 50 50)"/><line x1="50" y1="12" x2="50" y2="6" transform="rotate(30.0 50 50)"/><line x1="50" y1="9" x2="50" y2="6" transform="rotate(37.5 50 50)"/><line x1="50" y1="9" x2="50" y2="6" transform="rotate(45.0 50 50)"/><line x1="50" y1="9" x2="50" y2="6" transform="rotate(52.5 50 50)"/><line x1="50" y1="12" x2="50" y2="6" transform="rotate(60.0 50 50)"/><line x1="50" y1="9" x2="50" y2="6" transform="rotate(67.5 50 50)"/><line x1="50" y1="9" x2="50" y2="6" transform="rotate(75.0 50 50)"/><line x1="50" y1="9" x2="50" y2="6" transform="rotate(82.5 50 50)"/><line x1="50" y1="12" x2="50" y2="6" transform="rotate(90.0 50 50)"/><line x1="50" y1="9" x2="50" y2="6" transform="rotate(97.5 50 50)"/><line x1="50" y1="9" x2="50" y2="6" transform="rotate(105.0 50 50)"/><line x1="50" y1="9" x2="50" y2="6" transform="rotate(112.5 50 50)"/><line x1="50" y1="12" x2="50" y2="6" transform="rotate(120.0 50 50)"/><line x1="50" y1="9" x2="50" y2="6" transform="rotate(127.5 50 50)"/><line x1="50" y1="9" x2="50" y2="6" transform="rotate(135.0 50 50)"/><line x1="50" y1="9" x2="50" y2="6" transform="rotate(142.5 50 50)"/><line x1="50" y1="12" x2="50" y2="6" transform="rotate(150.0 50 50)"/><line x1="50" y1="9" x2="50" y2="6" transform="rotate(157.5 50 50)"/><line x1="50" y1="9" x2="50" y2="6" transform="rotate(165.0 50 50)"/><line x1="50" y1="9" x2="50" y2="6" transform="rotate(172.5 50 50)"/><line x1="50" y1="12" x2="50" y2="6" transform="rotate(180.0 50 50)"/><line x1="50" y1="9" x2="50" y2="6" transform="rotate(187.5 50 50)"/><line x1="50" y1="9" x2="50" y2="6" transform="rotate(195.0 50 50)"/><line x1="50" y1="9" x2="50" y2="6" transform="rotate(202.5 50 50)"/><line x1="50" y1="12" x2="50" y2="6" transform="rotate(210.0 50 50)"/><line x1="50" y1="9" x2="50" y2="6" transform="rotate(217.5 50 50)"/><line x1="50" y1="9" x2="50" y2="6" transform="rotate(225.0 50 50)"/><line x1="50" y1="9" x2="50" y2="6" transform="rotate(232.5 50 50)"/><line x1="50" y1="12" x2="50" y2="6" transform="rotate(240.0 50 50)"/><line x1="50" y1="9" x2="50" y2="6" transform="rotate(247.5 50 50)"/><line x1="50" y1="9" x2="50" y2="6" transform="rotate(255.0 50 50)"/><line x1="50" y1="9" x2="50" y2="6" transform="rotate(262.5 50 50)"/><line x1="50" y1="12" x2="50" y2="6" transform="rotate(270.0 50 50)"/><line x1="50" y1="9" x2="50" y2="6" transform="rotate(277.5 50 50)"/><line x1="50" y1="9" x2="50" y2="6" transform="rotate(285.0 50 50)"/><line x1="50" y1="9" x2="50" y2="6" transform="rotate(292.5 50 50)"/><line x1="50" y1="12" x2="50" y2="6" transform="rotate(300.0 50 50)"/><line x1="50" y1="9" x2="50" y2="6" transform="rotate(307.5 50 50)"/><line x1="50" y1="9" x2="50" y2="6" transform="rotate(315.0 50 50)"/><line x1="50" y1="9" x2="50" y2="6" transform="rotate(322.5 50 50)"/><line x1="50" y1="12" x2="50" y2="6" transform="rotate(330.0 50 50)"/><line x1="50" y1="9" x2="50" y2="6" transform="rotate(337.5 50 50)"/><line x1="50" y1="9" x2="50" y2="6" transform="rotate(345.0 50 50)"/><line x1="50" y1="9" x2="50" y2="6" transform="rotate(352.5 50 50)"/></svg><span class="wp-core"><svg class="ico" viewBox="0 0 24 24"><circle cx="10" cy="8" r="3.5"/><path d="M3.5 20c0-3.6 2.9-6.5 6.5-6.5 1.3 0 2.5.4 3.5 1"/><path d="M15 18l2 2 4-4.5"/></svg></span></div>
+            <div class="wp-txt"><span class="wp-num">04</span><span class="wp-title">Approve</span><span class="wp-sub">A person checks it</span></div>
+          </div>
+          <div class="wp" style="--dy:18px">
+            <div class="wp-mark"><svg class="ring" viewBox="0 0 100 100"><line x1="50" y1="12" x2="50" y2="6" transform="rotate(0.0 50 50)"/><line x1="50" y1="9" x2="50" y2="6" transform="rotate(7.5 50 50)"/><line x1="50" y1="9" x2="50" y2="6" transform="rotate(15.0 50 50)"/><line x1="50" y1="9" x2="50" y2="6" transform="rotate(22.5 50 50)"/><line x1="50" y1="12" x2="50" y2="6" transform="rotate(30.0 50 50)"/><line x1="50" y1="9" x2="50" y2="6" transform="rotate(37.5 50 50)"/><line x1="50" y1="9" x2="50" y2="6" transform="rotate(45.0 50 50)"/><line x1="50" y1="9" x2="50" y2="6" transform="rotate(52.5 50 50)"/><line x1="50" y1="12" x2="50" y2="6" transform="rotate(60.0 50 50)"/><line x1="50" y1="9" x2="50" y2="6" transform="rotate(67.5 50 50)"/><line x1="50" y1="9" x2="50" y2="6" transform="rotate(75.0 50 50)"/><line x1="50" y1="9" x2="50" y2="6" transform="rotate(82.5 50 50)"/><line x1="50" y1="12" x2="50" y2="6" transform="rotate(90.0 50 50)"/><line x1="50" y1="9" x2="50" y2="6" transform="rotate(97.5 50 50)"/><line x1="50" y1="9" x2="50" y2="6" transform="rotate(105.0 50 50)"/><line x1="50" y1="9" x2="50" y2="6" transform="rotate(112.5 50 50)"/><line x1="50" y1="12" x2="50" y2="6" transform="rotate(120.0 50 50)"/><line x1="50" y1="9" x2="50" y2="6" transform="rotate(127.5 50 50)"/><line x1="50" y1="9" x2="50" y2="6" transform="rotate(135.0 50 50)"/><line x1="50" y1="9" x2="50" y2="6" transform="rotate(142.5 50 50)"/><line x1="50" y1="12" x2="50" y2="6" transform="rotate(150.0 50 50)"/><line x1="50" y1="9" x2="50" y2="6" transform="rotate(157.5 50 50)"/><line x1="50" y1="9" x2="50" y2="6" transform="rotate(165.0 50 50)"/><line x1="50" y1="9" x2="50" y2="6" transform="rotate(172.5 50 50)"/><line x1="50" y1="12" x2="50" y2="6" transform="rotate(180.0 50 50)"/><line x1="50" y1="9" x2="50" y2="6" transform="rotate(187.5 50 50)"/><line x1="50" y1="9" x2="50" y2="6" transform="rotate(195.0 50 50)"/><line x1="50" y1="9" x2="50" y2="6" transform="rotate(202.5 50 50)"/><line x1="50" y1="12" x2="50" y2="6" transform="rotate(210.0 50 50)"/><line x1="50" y1="9" x2="50" y2="6" transform="rotate(217.5 50 50)"/><line x1="50" y1="9" x2="50" y2="6" transform="rotate(225.0 50 50)"/><line x1="50" y1="9" x2="50" y2="6" transform="rotate(232.5 50 50)"/><line x1="50" y1="12" x2="50" y2="6" transform="rotate(240.0 50 50)"/><line x1="50" y1="9" x2="50" y2="6" transform="rotate(247.5 50 50)"/><line x1="50" y1="9" x2="50" y2="6" transform="rotate(255.0 50 50)"/><line x1="50" y1="9" x2="50" y2="6" transform="rotate(262.5 50 50)"/><line x1="50" y1="12" x2="50" y2="6" transform="rotate(270.0 50 50)"/><line x1="50" y1="9" x2="50" y2="6" transform="rotate(277.5 50 50)"/><line x1="50" y1="9" x2="50" y2="6" transform="rotate(285.0 50 50)"/><line x1="50" y1="9" x2="50" y2="6" transform="rotate(292.5 50 50)"/><line x1="50" y1="12" x2="50" y2="6" transform="rotate(300.0 50 50)"/><line x1="50" y1="9" x2="50" y2="6" transform="rotate(307.5 50 50)"/><line x1="50" y1="9" x2="50" y2="6" transform="rotate(315.0 50 50)"/><line x1="50" y1="9" x2="50" y2="6" transform="rotate(322.5 50 50)"/><line x1="50" y1="12" x2="50" y2="6" transform="rotate(330.0 50 50)"/><line x1="50" y1="9" x2="50" y2="6" transform="rotate(337.5 50 50)"/><line x1="50" y1="9" x2="50" y2="6" transform="rotate(345.0 50 50)"/><line x1="50" y1="9" x2="50" y2="6" transform="rotate(352.5 50 50)"/></svg><span class="wp-core"><img src="../assets/icons/slack.svg" alt="Slack"></span></div>
+            <div class="wp-txt"><span class="wp-num">05</span><span class="wp-title">Act</span><span class="wp-sub">Into your CRM or Slack</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="svc-cols">
+        <div>
+          <h2>What I do</h2>
+          <p>I find the repetitive work in your team's week and build AI agents to do it. Account research, lead scoring, meeting prep and reply drafts. Each agent runs on your tools, and a person approves anything that goes out.</p>
+        </div>
+        <div>
+          <h2>Who this is for</h2>
+          <p>Teams that know AI should help, but have no time to work out where, or to build it.</p>
+        </div>
+      </div>
+    </div>
+
+    <section class="svc-get">
+      <h2>What you <em>get.</em></h2>
+      <div class="get-list">
+        <div class="get-item"><span class="chk"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2.5 6.2l2.3 2.3 4.7-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Agents built for your real tasks, not demos</span></div>
+        <div class="get-item"><span class="chk"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2.5 6.2l2.3 2.3 4.7-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>A person approves anything that goes out</span></div>
+        <div class="get-item"><span class="chk"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2.5 6.2l2.3 2.3 4.7-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Running in the tools your team already uses</span></div>
+        <div class="get-item"><span class="chk"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2.5 6.2l2.3 2.3 4.7-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Team training on the agents and on Claude</span></div>
+      </div>
+    </section>
+
+    <section class="svc-end">
+      <h2>Give your team<br>their <em>time back.</em></h2>
+      <a href="https://cal.com/chehan-karunaratne/30min" class="btn-cta" target="_blank">Book a 30 minute call &rarr;</a>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <img src="../assets/logos/1.svg" alt="keelGTM" height="38" width="auto">
+      <span class="footer-tagline">Just keel it<span class="orange-dot">.</span></span>
+      <div class="footer-links">
+        <a href="https://www.linkedin.com/company/keelgtm/" target="_blank">LinkedIn</a>
+        <a href="mailto:chehan@keelgtm.com">chehan@keelgtm.com</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // ── SVG WAVE GRID ─────────────────────────────────────────────
+    (function() {
+      const svg = document.getElementById('wave-svg');
+      const mouse = { x: -999, y: -999, lx: 0, ly: 0, sx: -999, sy: -999, vx: 0, vy: 0, vs: 0, a: 0, set: false };
+      let W = 0, H = 0;
+      let paths = [];
+      let lines = [];
+
+      // Simple 2D noise using sine permutation (no library needed)
+      function noise2D(x, y) {
+        const X = Math.floor(x) & 255;
+        const Y = Math.floor(y) & 255;
+        x -= Math.floor(x);
+        y -= Math.floor(y);
+        const u = x * x * x * (x * (x * 6 - 15) + 10);
+        const v = y * y * y * (y * (y * 6 - 15) + 10);
+        const a = Math.sin(X * 127.1 + Y * 311.7) * 43758.5453;
+        const b = Math.sin(X * 269.5 + Y * 183.3) * 43758.5453;
+        const c = Math.sin(X * 127.1 + (Y+1) * 311.7) * 43758.5453;
+        const d = Math.sin(X * 269.5 + (Y+1) * 183.3) * 43758.5453;
+        const lerp = (a, b, t) => a + t * (b - a);
+        return lerp(lerp(a - Math.floor(a), b - Math.floor(b), u),
+                    lerp(c - Math.floor(c), d - Math.floor(d), u), v) * 2 - 1;
+      }
+
+      function setSize() {
+        W = window.innerWidth;
+        H = window.innerHeight;
+        svg.setAttribute('width', W);
+        svg.setAttribute('height', H);
+      }
+
+      function setLines() {
+        // Clear old paths
+        paths.forEach(p => p.remove());
+        paths = [];
+        lines = [];
+
+        const xGap = 28;
+        const yGap = 28;
+        const cols = Math.ceil((W + 200) / xGap);
+        const rows = Math.ceil((H + 60) / yGap);
+        const xStart = (W - xGap * cols) / 2;
+        const yStart = (H - yGap * rows) / 2;
+
+        // Line colors: all warm mahogany tones matching #291001 palette
+        const colors = [
+          'rgba(80, 35, 8, 0.55)',
+          'rgba(65, 28, 6, 0.45)',
+          'rgba(90, 40, 10, 0.38)',
+          'rgba(55, 22, 5, 0.50)',
+          'rgba(75, 32, 7, 0.42)',
+        ];
+
+        for (let i = 0; i < cols; i++) {
+          const pts = [];
+          for (let j = 0; j < rows; j++) {
+            pts.push({
+              x: xStart + xGap * i,
+              y: yStart + yGap * j,
+              wave: { x: 0, y: 0 },
+              cursor: { x: 0, y: 0, vx: 0, vy: 0 }
+            });
+          }
+
+          const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+          path.setAttribute('fill', 'none');
+          path.setAttribute('stroke', colors[i % colors.length]);
+          path.setAttribute('stroke-width', '0.8');
+          svg.appendChild(path);
+          paths.push(path);
+          lines.push(pts);
+        }
+      }
+
+      function movePoints(time) {
+        lines.forEach(pts => {
+          pts.forEach(p => {
+            const move = noise2D((p.x + time * 0.008) * 0.003, (p.y + time * 0.003) * 0.002) * 8;
+            p.wave.x = Math.cos(move) * 14;
+            p.wave.y = Math.sin(move) * 7;
+
+            const dx = p.x - mouse.sx;
+            const dy = p.y - mouse.sy;
+            const d = Math.hypot(dx, dy);
+            const l = Math.max(175, mouse.vs);
+
+            if (d < l) {
+              const s = 1 - d / l;
+              const f = Math.cos(d * 0.001) * s;
+              p.cursor.vx += Math.cos(mouse.a) * f * l * mouse.vs * 0.00035;
+              p.cursor.vy += Math.sin(mouse.a) * f * l * mouse.vs * 0.00035;
+            }
+
+            p.cursor.vx += (0 - p.cursor.x) * 0.01;
+            p.cursor.vy += (0 - p.cursor.y) * 0.01;
+            p.cursor.vx *= 0.95;
+            p.cursor.vy *= 0.95;
+            p.cursor.x += p.cursor.vx;
+            p.cursor.y += p.cursor.vy;
+            p.cursor.x = Math.min(50, Math.max(-50, p.cursor.x));
+            p.cursor.y = Math.min(50, Math.max(-50, p.cursor.y));
+          });
+        });
+      }
+
+      function moved(p, withCursor = true) {
+        return {
+          x: p.x + p.wave.x + (withCursor ? p.cursor.x : 0),
+          y: p.y + p.wave.y + (withCursor ? p.cursor.y : 0)
+        };
+      }
+
+      function drawLines() {
+        lines.forEach((pts, i) => {
+          if (pts.length < 2 || !paths[i]) return;
+          const first = moved(pts[0], false);
+          let d = `M ${first.x.toFixed(1)} ${first.y.toFixed(1)}`;
+          for (let j = 1; j < pts.length; j++) {
+            const c = moved(pts[j]);
+            d += ` L ${c.x.toFixed(1)} ${c.y.toFixed(1)}`;
+          }
+          paths[i].setAttribute('d', d);
+        });
+      }
+
+      function tick(time) {
+        mouse.sx += (mouse.x - mouse.sx) * 0.1;
+        mouse.sy += (mouse.y - mouse.sy) * 0.1;
+        const dx = mouse.x - mouse.lx;
+        const dy = mouse.y - mouse.ly;
+        const d = Math.hypot(dx, dy);
+        mouse.vs += (d - mouse.vs) * 0.1;
+        mouse.vs = Math.min(100, mouse.vs);
+        mouse.lx = mouse.x;
+        mouse.ly = mouse.y;
+        mouse.a = Math.atan2(dy, dx);
+        movePoints(time);
+        drawLines();
+        requestAnimationFrame(tick);
+      }
+
+      window.addEventListener('mousemove', e => {
+        mouse.x = e.clientX;
+        mouse.y = e.clientY;
+        if (!mouse.set) {
+          mouse.sx = mouse.x;
+          mouse.sy = mouse.y;
+          mouse.lx = mouse.x;
+          mouse.ly = mouse.y;
+          mouse.set = true;
+        }
+      });
+
+      window.addEventListener('resize', () => { setSize(); setLines(); });
+
+      setSize();
+      setLines();
+      requestAnimationFrame(tick);
+    })();
+
+    // ── SCROLL PROGRESS BAR ───────────────────────────────────────
+    const progressBar = document.getElementById('progress-bar');
+    window.addEventListener('scroll', () => {
+      const scrolled = window.scrollY;
+      const total = document.documentElement.scrollHeight - window.innerHeight;
+      progressBar.style.width = (scrolled / total * 100) + '%';
+    });
+
+    // ── NAV SCROLL CLASS ──────────────────────────────────────────
+    window.addEventListener('scroll', () => {
+      document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 50);
+    });
+
+    // ── GSAP ANIMATIONS ───────────────────────────────────────────
+    gsap.registerPlugin(ScrollTrigger);
+
+    // Nav entrance
+    gsap.from("#navbar", {
+      y: -40, opacity: 0, duration: 1, ease: "power3.out", delay: 0.1
+    });
+
+    // ── NAV DROPDOWN ─────────────────────────────────────────────
+    document.querySelectorAll('.nav-drop').forEach(drop => {
+      const btn = drop.querySelector('button');
+      const set = open => { drop.classList.toggle('open', open); btn.setAttribute('aria-expanded', open); };
+      btn.addEventListener('click', e => { e.stopPropagation(); set(!drop.classList.contains('open')); });
+      drop.addEventListener('mouseenter', () => { if (matchMedia('(hover:hover)').matches) set(true); });
+      drop.addEventListener('mouseleave', () => set(false));
+    });
+    document.addEventListener('click', () => document.querySelectorAll('.nav-drop.open').forEach(d => d.classList.remove('open')));
+
+    // Page entrance
+    gsap.fromTo(".svc-card", {opacity:0, y:40}, {opacity:1, y:0, duration:1, ease:"power3.out", delay:0.2});
+    gsap.utils.toArray('.get-item').forEach((el, k) => gsap.fromTo(el, {opacity:0, y:20}, {opacity:1, y:0, duration:.7, delay:k*0.05, ease:'power3.out', scrollTrigger:{trigger:'.get-list', start:'top 85%'}}));
+  </script>
+
+  <script src="../assets/js/keel-chart.js"></script>
+</body>
+</html>

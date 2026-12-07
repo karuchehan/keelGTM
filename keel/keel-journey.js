@@ -74,11 +74,11 @@
         // What We Build: comes about at the left edge, glides right, grows.
         [O - 0.75 * vh,  { x: 0.05, y: 0.55, len: 0.46, yaw: 1.5,  heel: 0.0,  energy: 0.3 }],
         [O - 0.25 * vh,  { x: 0.62, y: 0.42, len: 0.6,  yaw: 1.89, heel: 0.12, energy: 0.45 }],
-        [O + 0.15 * vh,  { x: 0.86, y: 0.36, len: 0.66, yaw: 1.86, heel: 0.1,  energy: 0.2 }],
-        [O + 0.5 * OC,   { x: 0.92, y: 0.4,  len: 0.6,  yaw: 1.94, heel: 0.06, energy: 0.1 }],
+        [O + 0.15 * vh,  { x: 0.95, y: 0.3,  len: 0.42, yaw: 1.86, heel: 0.1,  energy: 0.2 }],
+        [O + 0.5 * OC,   { x: 0.97, y: 0.3,  len: 0.38, yaw: 1.94, heel: 0.06, energy: 0.1 }],
 
         // Built. Delivered: turns away, then a long slow glide left, easing smaller all the way.
-        [O + 0.82 * OC,  { x: 0.94, y: 0.5,  len: 0.52, yaw: 2.5,  heel: 0.0 }],
+        [O + 0.82 * OC,  { x: 0.96, y: 0.45, len: 0.44, yaw: 2.5,  heel: 0.0 }],
         [C + 0.12 * CS,  { x: 0.82, y: 0.6,  len: 0.45, yaw: 3.02, heel: 0.05, calm: 0.4 }],
         [C + 0.45 * CS,  { x: 0.52, y: 0.68, len: 0.38, yaw: 3.0,  heel: 0.04, calm: 0.7 }],
         [C + 0.72 * CS,  { x: 0.2,  y: 0.68, len: 0.36, yaw: 2.98, heel: 0.04, calm: 0.6 }],
@@ -132,11 +132,11 @@
 
       var g1 = gap('.hero-bottom', '.problem-header-card');
       var g2 = gap('.problem-columns', '#offerings .section-label');
-      var g3 = gap('.offerings-grid', '#craft .section-label');
+      var g3 = gap('.wib', '#craft .section-label');
       var g4 = gap('.craft-grid', '.stack-pin-wrap .section-label');
-      var g5 = gap('.marquee-track', '#team .section-label');
+      var g5 = gap('.stack-stage', '#team .section-label');
       var g6 = gap('.team-grid', '#cta .section-label');
-      var problem = inside('.problem-columns'), offer = inside('.offerings-grid'), craft = inside('.craft-grid');
+      var problem = inside('.problem-columns'), offer = inside('.wib'), craft = inside('.craft-grid');
       var stage = inside('.stack-stage'), team = inside('.team-grid');
       if (!g1 || !g2 || !g3 || !g4 || !g5 || !g6 || !problem || !offer || !craft || !stage || !team) return null;
 
