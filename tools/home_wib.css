@@ -5,7 +5,7 @@
     .wib {
       max-width:1200px; margin:0 auto;
       display:grid; grid-template-columns:5fr 7fr; column-gap:64px;
-      grid-template-areas:"head ." "list stage";
+      grid-template-areas:"head head" "list stage";
       align-items:start;
     }
     .wib-head { grid-area:head; }
@@ -72,6 +72,7 @@
       #offerings.wib-section { padding:0 6vw; }
       .wib { min-height:100vh; padding:clamp(110px,15vh,150px) 0 40px; align-content:start; }
       .wib-stage { margin-top:11px; }
+      .wib-head h2 { white-space:nowrap; }
       .wib .chart { padding:34px 0 22px; }
     }
     @media (min-width: 901px) and (max-height: 800px) {

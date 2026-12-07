@@ -333,28 +333,6 @@
     }
     .footer-links a:hover { color:#e1dfdb; }
 
-
-    /* NAV DROPDOWN */
-    .nav-drop { position:relative; }
-    .nav-drop > button {
-      font:500 13px 'Inter',sans-serif; color:rgba(225,223,219,0.6); background:none; border:0; cursor:pointer;
-      display:flex; align-items:center; gap:6px; padding:0;
-    }
-    .nav-drop > button:hover, .nav-drop.open > button { color:#e1dfdb; }
-    .nav-drop > button svg { transition:transform .2s; }
-    .nav-drop.open > button svg { transform:rotate(180deg); }
-    .nav-menu {
-      position:absolute; top:calc(100% + 22px); left:50%; transform:translate(-50%,6px);
-      min-width:270px; padding:10px; border-radius:16px;
-      background:rgba(41,16,1,0.97); border:1px solid rgba(225,223,219,0.12);
-      box-shadow:0 20px 50px rgba(0,0,0,0.5);
-      opacity:0; visibility:hidden; transition:opacity .2s, transform .2s, visibility .2s;
-    }
-    .nav-drop.open .nav-menu { opacity:1; visibility:visible; transform:translate(-50%,0); }
-    .nav-menu a { display:block; white-space:nowrap; padding:10px 14px; border-radius:10px; font-size:14px; color:rgba(225,223,219,0.75) !important; }
-    .nav-menu a:hover { background:rgba(225,223,219,0.06); color:#e1dfdb !important; }
-    .nav-menu a.current { color:#ff5930 !important; }
-
     /* SERVICE PAGE */
     .svc { padding:140px 6vw 10vh; position:relative; z-index:2; }
     .svc-card {
@@ -464,6 +442,7 @@
       }
     }
   </style>
+  <link rel="stylesheet" href="../assets/css/site-chrome.css?v=1">
 </head>
 <body>
 
@@ -479,21 +458,45 @@
         <img src="../assets/logos/1.svg" alt="keelGTM" height="24" width="auto">
       </a>
       <div class="nav-links">
-        <a href="../index.html">Home</a>
         <div class="nav-drop">
           <button type="button" aria-expanded="false">What I Build <svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M2 3.5l3 3 3-3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
           <div class="nav-menu">
-            <a href="forward-deployed-gtm-engineering.html">Forward-deployed GTM engineering</a>
-            <a href="tam-mapping.html">TAM mapping</a>
-            <a href="outbound-systems.html" class="current">Outbound systems</a>
-            <a href="crm-build.html">CRM build and cleanup</a>
-            <a href="custom-ai-agents.html">Custom AI agents</a>
-            <a href="live-reporting.html">Live reporting</a>
+            <a href="../pages/forward-deployed-gtm-engineering.html" class="nav-core">Forward-deployed GTM engineering<small>Your own GTM engineer, without the hire.</small></a>
+            <span class="nav-menu-label">Built inside it</span>
+            <a href="../pages/tam-mapping.html">TAM mapping</a>
+            <a href="../pages/outbound-systems.html" class="current">Outbound systems</a>
+            <a href="../pages/crm-build.html">CRM build and cleanup</a>
+            <a href="../pages/custom-ai-agents.html">Custom AI agents</a>
+            <a href="../pages/live-reporting.html">Live reporting</a>
           </div>
         </div>
-        <a href="playbook.html">Playbook</a>
+        <a href="../index.html#process">Process</a>
+        <a href="../pages/pricing.html">Pricing</a>
+        <a href="../pages/case-studies.html">Case studies</a>
+        <a href="../pages/blog.html">Blog</a>
+        <a href="../index.html#team">About</a>
       </div>
-      <a href="https://cal.com/chehan-karunaratne/30min" class="btn-nav" target="_blank">Book a Call</a>
+      <div class="nav-right">
+        <a href="https://cal.com/chehan-karunaratne/30min" class="btn-nav" target="_blank">Book a Call</a>
+        <button type="button" class="nav-burger" aria-expanded="false" aria-label="Open menu"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+    <div class="nav-panel">
+        <a href="../pages/forward-deployed-gtm-engineering.html" class="nav-core">Forward-deployed GTM engineering<small>Your own GTM engineer, without the hire.</small></a>
+        <div class="nav-sub">
+          <a href="../pages/tam-mapping.html">TAM mapping</a>
+          <a href="../pages/outbound-systems.html" class="current">Outbound systems</a>
+          <a href="../pages/crm-build.html">CRM build and cleanup</a>
+          <a href="../pages/custom-ai-agents.html">Custom AI agents</a>
+          <a href="../pages/live-reporting.html">Live reporting</a>
+        </div>
+        <hr>
+        <a href="../index.html#process">Process</a>
+        <a href="../pages/pricing.html">Pricing</a>
+        <a href="../pages/case-studies.html">Case studies</a>
+        <a href="../pages/blog.html">Blog</a>
+        <a href="../index.html#team">About</a>
+        <a href="https://cal.com/chehan-karunaratne/30min" class="btn-nav" target="_blank">Book a Call</a>
     </div>
   </nav>
 
@@ -561,14 +564,42 @@
     </section>
   </main>
 
-  <footer>
-    <div class="footer-inner">
-      <img src="../assets/logos/1.svg" alt="keelGTM" height="38" width="auto">
-      <span class="footer-tagline">Just keel it<span class="orange-dot">.</span></span>
-      <div class="footer-links">
-        <a href="https://www.linkedin.com/company/keelgtm/" target="_blank">LinkedIn</a>
-        <a href="mailto:chehan@keelgtm.com">chehan@keelgtm.com</a>
+  <footer class="site-foot">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <img src="../assets/logos/1.svg" alt="keelGTM">
+        <p>Forward-deployed GTM engineering for Australian B2B teams. I build the systems your revenue team runs on.</p>
+        <a href="https://cal.com/chehan-karunaratne/30min" class="btn-nav" target="_blank">Book a Call</a>
       </div>
+      <div class="foot-cols">
+        <div class="foot-col">
+          <h3>What I Build</h3>
+          <a href="../pages/forward-deployed-gtm-engineering.html" class="foot-core">Forward-deployed GTM engineering</a>
+          <a href="../pages/tam-mapping.html">TAM mapping</a>
+          <a href="../pages/outbound-systems.html">Outbound systems</a>
+          <a href="../pages/crm-build.html">CRM build and cleanup</a>
+          <a href="../pages/custom-ai-agents.html">Custom AI agents</a>
+          <a href="../pages/live-reporting.html">Live reporting</a>
+        </div>
+        <div class="foot-col">
+          <h3>Company</h3>
+          <a href="../index.html#process">Process</a>
+          <a href="../pages/pricing.html">Pricing</a>
+          <a href="../pages/case-studies.html">Case studies</a>
+          <a href="../pages/blog.html">Blog</a>
+          <a href="../index.html#team">About</a>
+        </div>
+        <div class="foot-col">
+          <h3>Contact</h3>
+          <a href="https://cal.com/chehan-karunaratne/30min" target="_blank">Book a call</a>
+          <a href="mailto:chehan@keelgtm.com">chehan@keelgtm.com</a>
+          <a href="https://www.linkedin.com/company/keelgtm/" target="_blank">LinkedIn</a>
+        </div>
+      </div>
+    </div>
+    <div class="foot-base">
+      <span>&copy; 2026 keelGTM</span>
+      <span class="footer-tagline">Just keel it<span class="orange-dot">.</span></span>
     </div>
   </footer>
 
@@ -755,21 +786,12 @@
       y: -40, opacity: 0, duration: 1, ease: "power3.out", delay: 0.1
     });
 
-    // ── NAV DROPDOWN ─────────────────────────────────────────────
-    document.querySelectorAll('.nav-drop').forEach(drop => {
-      const btn = drop.querySelector('button');
-      const set = open => { drop.classList.toggle('open', open); btn.setAttribute('aria-expanded', open); };
-      btn.addEventListener('click', e => { e.stopPropagation(); set(!drop.classList.contains('open')); });
-      drop.addEventListener('mouseenter', () => { if (matchMedia('(hover:hover)').matches) set(true); });
-      drop.addEventListener('mouseleave', () => set(false));
-    });
-    document.addEventListener('click', () => document.querySelectorAll('.nav-drop.open').forEach(d => d.classList.remove('open')));
-
     // Page entrance
     gsap.fromTo(".svc-card", {opacity:0, y:40}, {opacity:1, y:0, duration:1, ease:"power3.out", delay:0.2});
     gsap.utils.toArray('.get-item').forEach((el, k) => gsap.fromTo(el, {opacity:0, y:20}, {opacity:1, y:0, duration:.7, delay:k*0.05, ease:'power3.out', scrollTrigger:{trigger:'.get-list', start:'top 85%'}}));
   </script>
 
   <script src="../assets/js/keel-chart.js"></script>
+  <script src="../assets/js/site-nav.js?v=1"></script>
 </body>
 </html>

@@ -3,7 +3,7 @@
 Usage: python3 tools/build_service_pages.py
 
 Each service is a dict in SERVICES. The page shell (head, wave background,
-grain, nav, footer) comes from pages/playbook.html so every page matches the
+grain, nav, footer) comes from pages/blog.html so every page matches the
 rest of the site. Output goes to pages/<slug>.html.
 """
 import os
@@ -223,20 +223,11 @@ def ring():
 
 def build(svc, shell):
     shell = shell.replace('// Line colors \u2014 all', '// Line colors: all')
-    s = shell.replace('<title>keelGTM | Play Books</title>',
+    s = shell.replace('<title>Blog | keelGTM</title>',
                       '<title>%s | keelGTM</title>\n  <meta name="description" content="%s">' % (svc['plain_title'], svc['meta']))
     s = s.replace('    /* MOBILE */\n    @media (max-width: 768px) {\n      .nav-links { display:none; }',
                   CSS + '\n    /* MOBILE */\n    @media (max-width: 768px) {\n      .nav-links { display:none; }', 1)
 
-    menu = ''.join('            <a href="%s.html"%s>%s</a>\n' % (slug, ' class="current"' if slug == svc['slug'] else '', name)
-                   for slug, name in MENU)
-    nav = ('      <div class="nav-links">\n        <a href="../index.html">Home</a>\n'
-           '        <div class="nav-drop">\n          <button type="button" aria-expanded="false">What I Build ' + CHEV + '</button>\n'
-           '          <div class="nav-menu">\n' + menu + '          </div>\n        </div>\n'
-           '        <a href="playbook.html">Playbook</a>\n      </div>')
-    a = s.index('      <div class="nav-links">')
-    b = s.index('</div>', a) + 6
-    s = s[:a] + nav + s[b:]
 
     r = ring()
     points = ''
@@ -289,7 +280,7 @@ def build(svc, shell):
 
 '''
     a = s.index('  <section class="hero playbook-hero">')
-    b = s.index('  <footer>')
+    b = s.index('  <footer')
     s = s[:a] + body + s[b:]
 
     a = s.index('    // Hero entrance')
@@ -300,7 +291,7 @@ def build(svc, shell):
 
 
 def main():
-    shell = open(os.path.join(ROOT, 'pages', 'playbook.html')).read()
+    shell = open(os.path.join(ROOT, 'pages', 'blog.html')).read()
     for svc in SERVICES:
         out = os.path.join(ROOT, 'pages', svc['slug'] + '.html')
         open(out, 'w').write(build(svc, shell))

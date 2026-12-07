@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blog | keelGTM</title>
+  <link rel="icon" href="../assets/logos/2.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+  <style>
+    :root {
+      --bg: #291001;
+      --cream: #e1dfdb;
+      --orange: #ff5930;
+      --border: rgba(225,223,219,0.08);
+    }
+
+    * { margin:0; padding:0; box-sizing:border-box; -webkit-user-select:none; user-select:none; }
+    html { overflow-x:hidden; scroll-behavior:smooth; }
+    body { background:#291001; color:#e1dfdb; font-family:'Inter',sans-serif; overflow-x:hidden; }
+
+    /* Grain texture */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      opacity: 0.038;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='256'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='256' height='256' filter='url(%23n)'/%3E%3C/svg%3E");
+      background-repeat: repeat;
+      background-size: 180px 180px;
+    }
+
+    /* Wave background */
+    #wave-bg {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+      background: #291001;
+    }
+    #wave-svg {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    #wave-svg path {
+      fill: none;
+      stroke-width: 0.8;
+    }
+
+    /* Progress bar */
+    #progress-bar {
+      position:fixed;
+      top:0; left:0;
+      height:2px;
+      width:0%;
+      background:#ff5930;
+      box-shadow:0 0 10px rgba(255,89,48,0.6);
+      z-index:10000;
+      transition:width 0.1s linear;
+    }
+
+    /* NAV */
+    #navbar {
+      position:fixed;
+      top:16px; left:50%;
+      transform:translateX(-50%);
+      width:calc(100% - 48px);
+      max-width:1100px;
+      z-index:1000;
+      transition:background 0.3s ease, box-shadow 0.3s ease;
+      background:rgba(41,16,1,0.7);
+      backdrop-filter:blur(20px);
+      -webkit-backdrop-filter:blur(20px);
+      border:1px solid rgba(225,223,219,0.12);
+      border-radius:999px;
+    }
+    .nav-inner {
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      padding:0 8px 0 20px;
+      height:64px;
+      position:relative;
+    }
+    .nav-logo { display:flex; align-items:center; text-decoration:none; }
+    .nav-links {
+      display:flex;
+      gap:32px;
+      position:absolute;
+      left:50%;
+      transform:translateX(-50%);
+    }
+    .nav-links a {
+      font-size:13px;
+      font-weight:500;
+      color:rgba(225,223,219,0.6);
+      text-decoration:none;
+      transition:color 0.2s;
+    }
+    .nav-links a:hover { color:#e1dfdb; }
+    .btn-nav {
+      background:#e1dfdb;
+      color:#291001;
+      font-family:'Inter',sans-serif;
+      font-size:13px;
+      font-weight:600;
+      padding:10px 22px;
+      border-radius:999px;
+      text-decoration:none;
+      transition:background 0.2s, transform 0.2s;
+      white-space:nowrap;
+    }
+    .btn-nav:hover { background:#fff; transform:translateY(-1px); }
+    #navbar.scrolled {
+      background:rgba(41,16,1,0.96);
+      box-shadow:0 8px 32px rgba(0,0,0,0.4);
+    }
+
+    /* HERO */
+    .hero {
+      position:relative;
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      padding:0 6vw;
+      padding-top:110px;
+      z-index:2;
+      overflow:hidden;
+    }
+    .hero-content { max-width:58%; position:relative; z-index:2; }
+    .hero-label {
+      display:block;
+      font-size:11px;
+      font-weight:600;
+      text-transform:uppercase;
+      letter-spacing:0.16em;
+      color:#ff5930;
+      margin-bottom:2rem;
+    }
+    .hero h1 {
+      font-family:'Playfair Display',serif;
+      font-size:clamp(4rem,7vw,8.5rem);
+      line-height:1.02;
+      letter-spacing:-0.03em;
+      color:#e1dfdb;
+      margin-bottom:2rem;
+    }
+    .hero h1 em { color:#ff5930; font-style:italic; }
+    .hero p {
+      font-size:clamp(1rem,1.3vw,1.15rem);
+      line-height:1.75;
+      color:rgba(225,223,219,0.65);
+      max-width:460px;
+      margin-bottom:2.5rem;
+    }
+
+    /* Playbook Hero */
+    .playbook-hero {
+      min-height: 48vh;
+      padding-top: 140px;
+      padding-bottom: 6vh;
+      justify-content: flex-start;
+      align-items: flex-start;
+      padding-right: 0;
+    }
+    .playbook-hero h1 { font-size: clamp(3rem, 6vw, 7rem); }
+
+    /* SECTIONS */
+    .section {
+      padding:12vh 6vw;
+      border-top:1px solid rgba(225,223,219,0.08);
+      position:relative;
+      z-index:2;
+    }
+    .section-inner { max-width:1200px; margin:0 auto; }
+    .section-label {
+      display:block;
+      font-size:11px;
+      font-weight:600;
+      text-transform:uppercase;
+      letter-spacing:0.16em;
+      color:rgba(225,223,219,0.35);
+      margin-bottom:1.2rem;
+    }
+    .section h2 {
+      font-family:'Playfair Display',serif;
+      font-size:clamp(2.5rem,5vw,5.5rem);
+      line-height:1.08;
+      letter-spacing:-0.025em;
+      color:#e1dfdb;
+      margin-bottom:7vh;
+    }
+
+    /* COLLECTIONS SECTION */
+    .collections {
+      padding: 6vh 6vw;
+      border-top: 1px solid rgba(225,223,219,0.08);
+      position: relative;
+      z-index: 2;
+    }
+    .collections-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .collection-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 40px 0;
+      border-top: 1px solid rgba(225,223,219,0.08);
+      text-decoration: none;
+      color: inherit;
+      transition: background 0.25s ease;
+      cursor: pointer;
+    }
+
+    .collection-item:hover {
+      background: rgba(255,89,48,0.02);
+    }
+
+    .collection-left {
+      flex: 1;
+    }
+
+    .collection-label {
+      font-size: 10px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: #ff5930;
+      margin-bottom: 0.8rem;
+      display: block;
+    }
+
+    .collection-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 3vw, 3.2rem);
+      color: #e1dfdb;
+      line-height: 1.1;
+      margin-bottom: 0.8rem;
+      transition: color 0.25s ease;
+    }
+
+    .collection-item:hover .collection-title {
+      color: #fff;
+    }
+
+    .collection-descriptor {
+      font-size: 0.9rem;
+      color: rgba(225,223,219,0.45);
+      line-height: 1.6;
+      max-width: 600px;
+    }
+
+    .collection-right {
+      display: flex;
+      align-items: center;
+      gap: 60px;
+      margin-left: 40px;
+    }
+
+    .collection-count {
+      text-align: right;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: rgba(225,223,219,0.25);
+      line-height: 1.6;
+    }
+
+    .collection-count-sub {
+      font-size: 9px;
+      letter-spacing: 0.14em;
+    }
+
+    .collection-arrow {
+      font-size: 1.2rem;
+      color: rgba(225,223,219,0.25);
+      transition: color 0.25s ease;
+    }
+
+    .collection-item:hover .collection-arrow {
+      color: #ff5930;
+    }
+
+    /* FOOTER */
+    footer {
+      padding:2.5rem 6vw;
+      border-top:1px solid rgba(225,223,219,0.08);
+      position:relative;
+      z-index:2;
+    }
+    .footer-inner {
+      max-width:1200px;
+      margin:0 auto;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      flex-wrap:wrap;
+      gap:1rem;
+    }
+    .footer-tagline {
+      font-family:'Playfair Display',serif;
+      font-style:italic;
+      font-size:0.95rem;
+      color:rgba(225,223,219,0.3);
+    }
+    .orange-dot { color:#ff5930; }
+    .footer-links { display:flex; gap:2rem; }
+    .footer-links a {
+      font-size:12px;
+      font-weight:500;
+      text-transform:uppercase;
+      letter-spacing:0.08em;
+      color:rgba(225,223,219,0.35);
+      text-decoration:none;
+      transition:color 0.2s;
+    }
+    .footer-links a:hover { color:#e1dfdb; }
+
+    /* MOBILE */
+    @media (max-width: 768px) {
+      .nav-links { display:none; }
+      .nav-inner { padding:0 8px 0 16px; }
+      .hero { flex-direction:column; justify-content:center; padding:0 6vw; padding-top:100px; }
+      .hero-content { max-width:100%; }
+      .playbook-hero { padding-top: 100px; }
+      .collection-right {
+        gap: 24px;
+        margin-left: 24px;
+      }
+    }
+  </style>
+  <link rel="stylesheet" href="../assets/css/site-chrome.css?v=1">
+</head>
+<body>
+
+  <div id="progress-bar"></div>
+
+  <div id="wave-bg">
+    <svg id="wave-svg" xmlns="http://www.w3.org/2000/svg"></svg>
+  </div>
+
+  <nav id="navbar">
+    <div class="nav-inner">
+      <a href="../index.html" class="nav-logo">
+        <img src="../assets/logos/1.svg" alt="keelGTM" height="24" width="auto">
+      </a>
+      <div class="nav-links">
+        <div class="nav-drop">
+          <button type="button" aria-expanded="false">What I Build <svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M2 3.5l3 3 3-3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <div class="nav-menu">
+            <a href="../pages/forward-deployed-gtm-engineering.html" class="nav-core">Forward-deployed GTM engineering<small>Your own GTM engineer, without the hire.</small></a>
+            <span class="nav-menu-label">Built inside it</span>
+            <a href="../pages/tam-mapping.html">TAM mapping</a>
+            <a href="../pages/outbound-systems.html">Outbound systems</a>
+            <a href="../pages/crm-build.html">CRM build and cleanup</a>
+            <a href="../pages/custom-ai-agents.html">Custom AI agents</a>
+            <a href="../pages/live-reporting.html">Live reporting</a>
+          </div>
+        </div>
+        <a href="../index.html#process">Process</a>
+        <a href="../pages/pricing.html">Pricing</a>
+        <a href="../pages/case-studies.html">Case studies</a>
+        <a href="../pages/blog.html" class="current">Blog</a>
+        <a href="../index.html#team">About</a>
+      </div>
+      <div class="nav-right">
+        <a href="https://cal.com/chehan-karunaratne/30min" class="btn-nav" target="_blank">Book a Call</a>
+        <button type="button" class="nav-burger" aria-expanded="false" aria-label="Open menu"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+    <div class="nav-panel">
+        <a href="../pages/forward-deployed-gtm-engineering.html" class="nav-core">Forward-deployed GTM engineering<small>Your own GTM engineer, without the hire.</small></a>
+        <div class="nav-sub">
+          <a href="../pages/tam-mapping.html">TAM mapping</a>
+          <a href="../pages/outbound-systems.html">Outbound systems</a>
+          <a href="../pages/crm-build.html">CRM build and cleanup</a>
+          <a href="../pages/custom-ai-agents.html">Custom AI agents</a>
+          <a href="../pages/live-reporting.html">Live reporting</a>
+        </div>
+        <hr>
+        <a href="../index.html#process">Process</a>
+        <a href="../pages/pricing.html">Pricing</a>
+        <a href="../pages/case-studies.html">Case studies</a>
+        <a href="../pages/blog.html" class="current">Blog</a>
+        <a href="../index.html#team">About</a>
+        <a href="https://cal.com/chehan-karunaratne/30min" class="btn-nav" target="_blank">Book a Call</a>
+    </div>
+  </nav>
+
+  <section class="hero playbook-hero">
+    <div class="hero-content">
+      <span class="hero-label">Blog</span>
+      <h1>What we know.<br>How we <em>build.</em></h1>
+      <p>Frameworks, principles, and real thinking from inside the work.</p>
+    </div>
+  </section>
+
+  <section class="collections">
+    <div class="collections-inner">
+      <a href="abm-series.html" class="collection-item">
+        <div class="collection-left">
+          <span class="collection-label">The Series</span>
+          <h2 class="collection-title">ABM principles that make high-volume outbound actually work.</h2>
+          <p class="collection-descriptor">How ABM thinks about targeting, timing, and messaging, and what it means for anyone running outbound at scale.</p>
+        </div>
+        <div class="collection-right">
+          <div class="collection-count">
+            10 entries<br><span class="collection-count-sub">1 live</span>
+          </div>
+          <span class="collection-arrow">→</span>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <footer class="site-foot">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <img src="../assets/logos/1.svg" alt="keelGTM">
+        <p>Forward-deployed GTM engineering for Australian B2B teams. I build the systems your revenue team runs on.</p>
+        <a href="https://cal.com/chehan-karunaratne/30min" class="btn-nav" target="_blank">Book a Call</a>
+      </div>
+      <div class="foot-cols">
+        <div class="foot-col">
+          <h3>What I Build</h3>
+          <a href="../pages/forward-deployed-gtm-engineering.html" class="foot-core">Forward-deployed GTM engineering</a>
+          <a href="../pages/tam-mapping.html">TAM mapping</a>
+          <a href="../pages/outbound-systems.html">Outbound systems</a>
+          <a href="../pages/crm-build.html">CRM build and cleanup</a>
+          <a href="../pages/custom-ai-agents.html">Custom AI agents</a>
+          <a href="../pages/live-reporting.html">Live reporting</a>
+        </div>
+        <div class="foot-col">
+          <h3>Company</h3>
+          <a href="../index.html#process">Process</a>
+          <a href="../pages/pricing.html">Pricing</a>
+          <a href="../pages/case-studies.html">Case studies</a>
+          <a href="../pages/blog.html">Blog</a>
+          <a href="../index.html#team">About</a>
+        </div>
+        <div class="foot-col">
+          <h3>Contact</h3>
+          <a href="https://cal.com/chehan-karunaratne/30min" target="_blank">Book a call</a>
+          <a href="mailto:chehan@keelgtm.com">chehan@keelgtm.com</a>
+          <a href="https://www.linkedin.com/company/keelgtm/" target="_blank">LinkedIn</a>
+        </div>
+      </div>
+    </div>
+    <div class="foot-base">
+      <span>&copy; 2026 keelGTM</span>
+      <span class="footer-tagline">Just keel it<span class="orange-dot">.</span></span>
+    </div>
+  </footer>
+
+  <script>
+    // ── SVG WAVE GRID ─────────────────────────────────────────────
+    (function() {
+      const svg = document.getElementById('wave-svg');
+      const mouse = { x: -999, y: -999, lx: 0, ly: 0, sx: -999, sy: -999, vx: 0, vy: 0, vs: 0, a: 0, set: false };
+      let W = 0, H = 0;
+      let paths = [];
+      let lines = [];
+
+      // Simple 2D noise using sine permutation (no library needed)
+      function noise2D(x, y) {
+        const X = Math.floor(x) & 255;
+        const Y = Math.floor(y) & 255;
+        x -= Math.floor(x);
+        y -= Math.floor(y);
+        const u = x * x * x * (x * (x * 6 - 15) + 10);
+        const v = y * y * y * (y * (y * 6 - 15) + 10);
+        const a = Math.sin(X * 127.1 + Y * 311.7) * 43758.5453;
+        const b = Math.sin(X * 269.5 + Y * 183.3) * 43758.5453;
+        const c = Math.sin(X * 127.1 + (Y+1) * 311.7) * 43758.5453;
+        const d = Math.sin(X * 269.5 + (Y+1) * 183.3) * 43758.5453;
+        const lerp = (a, b, t) => a + t * (b - a);
+        return lerp(lerp(a - Math.floor(a), b - Math.floor(b), u),
+                    lerp(c - Math.floor(c), d - Math.floor(d), u), v) * 2 - 1;
+      }
+
+      function setSize() {
+        W = window.innerWidth;
+        H = window.innerHeight;
+        svg.setAttribute('width', W);
+        svg.setAttribute('height', H);
+      }
+
+      function setLines() {
+        // Clear old paths
+        paths.forEach(p => p.remove());
+        paths = [];
+        lines = [];
+
+        const xGap = 28;
+        const yGap = 28;
+        const cols = Math.ceil((W + 200) / xGap);
+        const rows = Math.ceil((H + 60) / yGap);
+        const xStart = (W - xGap * cols) / 2;
+        const yStart = (H - yGap * rows) / 2;
+
+        // Line colors: all warm mahogany tones matching #291001 palette
+        const colors = [
+          'rgba(80, 35, 8, 0.55)',
+          'rgba(65, 28, 6, 0.45)',
+          'rgba(90, 40, 10, 0.38)',
+          'rgba(55, 22, 5, 0.50)',
+          'rgba(75, 32, 7, 0.42)',
+        ];
+
+        for (let i = 0; i < cols; i++) {
+          const pts = [];
+          for (let j = 0; j < rows; j++) {
+            pts.push({
+              x: xStart + xGap * i,
+              y: yStart + yGap * j,
+              wave: { x: 0, y: 0 },
+              cursor: { x: 0, y: 0, vx: 0, vy: 0 }
+            });
+          }
+
+          const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+          path.setAttribute('fill', 'none');
+          path.setAttribute('stroke', colors[i % colors.length]);
+          path.setAttribute('stroke-width', '0.8');
+          svg.appendChild(path);
+          paths.push(path);
+          lines.push(pts);
+        }
+      }
+
+      function movePoints(time) {
+        lines.forEach(pts => {
+          pts.forEach(p => {
+            const move = noise2D((p.x + time * 0.008) * 0.003, (p.y + time * 0.003) * 0.002) * 8;
+            p.wave.x = Math.cos(move) * 14;
+            p.wave.y = Math.sin(move) * 7;
+
+            const dx = p.x - mouse.sx;
+            const dy = p.y - mouse.sy;
+            const d = Math.hypot(dx, dy);
+            const l = Math.max(175, mouse.vs);
+
+            if (d < l) {
+              const s = 1 - d / l;
+              const f = Math.cos(d * 0.001) * s;
+              p.cursor.vx += Math.cos(mouse.a) * f * l * mouse.vs * 0.00035;
+              p.cursor.vy += Math.sin(mouse.a) * f * l * mouse.vs * 0.00035;
+            }
+
+            p.cursor.vx += (0 - p.cursor.x) * 0.01;
+            p.cursor.vy += (0 - p.cursor.y) * 0.01;
+            p.cursor.vx *= 0.95;
+            p.cursor.vy *= 0.95;
+            p.cursor.x += p.cursor.vx;
+            p.cursor.y += p.cursor.vy;
+            p.cursor.x = Math.min(50, Math.max(-50, p.cursor.x));
+            p.cursor.y = Math.min(50, Math.max(-50, p.cursor.y));
+          });
+        });
+      }
+
+      function moved(p, withCursor = true) {
+        return {
+          x: p.x + p.wave.x + (withCursor ? p.cursor.x : 0),
+          y: p.y + p.wave.y + (withCursor ? p.cursor.y : 0)
+        };
+      }
+
+      function drawLines() {
+        lines.forEach((pts, i) => {
+          if (pts.length < 2 || !paths[i]) return;
+          const first = moved(pts[0], false);
+          let d = `M ${first.x.toFixed(1)} ${first.y.toFixed(1)}`;
+          for (let j = 1; j < pts.length; j++) {
+            const c = moved(pts[j]);
+            d += ` L ${c.x.toFixed(1)} ${c.y.toFixed(1)}`;
+          }
+          paths[i].setAttribute('d', d);
+        });
+      }
+
+      function tick(time) {
+        mouse.sx += (mouse.x - mouse.sx) * 0.1;
+        mouse.sy += (mouse.y - mouse.sy) * 0.1;
+        const dx = mouse.x - mouse.lx;
+        const dy = mouse.y - mouse.ly;
+        const d = Math.hypot(dx, dy);
+        mouse.vs += (d - mouse.vs) * 0.1;
+        mouse.vs = Math.min(100, mouse.vs);
+        mouse.lx = mouse.x;
+        mouse.ly = mouse.y;
+        mouse.a = Math.atan2(dy, dx);
+        movePoints(time);
+        drawLines();
+        requestAnimationFrame(tick);
+      }
+
+      window.addEventListener('mousemove', e => {
+        mouse.x = e.clientX;
+        mouse.y = e.clientY;
+        if (!mouse.set) {
+          mouse.sx = mouse.x;
+          mouse.sy = mouse.y;
+          mouse.lx = mouse.x;
+          mouse.ly = mouse.y;
+          mouse.set = true;
+        }
+      });
+
+      window.addEventListener('resize', () => { setSize(); setLines(); });
+
+      setSize();
+      setLines();
+      requestAnimationFrame(tick);
+    })();
+
+    // ── SCROLL PROGRESS BAR ───────────────────────────────────────
+    const progressBar = document.getElementById('progress-bar');
+    window.addEventListener('scroll', () => {
+      const scrolled = window.scrollY;
+      const total = document.documentElement.scrollHeight - window.innerHeight;
+      progressBar.style.width = (scrolled / total * 100) + '%';
+    });
+
+    // ── NAV SCROLL CLASS ──────────────────────────────────────────
+    window.addEventListener('scroll', () => {
+      document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 50);
+    });
+
+    // ── GSAP ANIMATIONS ───────────────────────────────────────────
+    gsap.registerPlugin(ScrollTrigger);
+
+    // Nav entrance
+    gsap.from("#navbar", {
+      y: -40, opacity: 0, duration: 1, ease: "power3.out", delay: 0.1
+    });
+
+    // Hero entrance
+    gsap.fromTo(".hero-label",   {opacity:0, y:20}, {opacity:1, y:0, duration:0.8, ease:"power3.out", delay:0.3});
+    gsap.fromTo(".hero h1",      {opacity:0, y:60}, {opacity:1, y:0, duration:1.2, ease:"power3.out", delay:0.5});
+    gsap.fromTo(".hero p",       {opacity:0, y:30}, {opacity:1, y:0, duration:1,   ease:"power3.out", delay:0.8});
+  </script>
+  <script src="../assets/js/site-nav.js?v=1"></script>
+</body>
+</html>

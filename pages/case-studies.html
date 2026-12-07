@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>keelGTM | Play Books</title>
+  <title>Case studies | keelGTM</title>
+  <meta name="description" content="Case studies of GTM systems keelGTM has built for Australian B2B teams.">
   <link rel="icon" href="../assets/logos/2.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -344,7 +345,11 @@
         margin-left: 24px;
       }
     }
+  
+    .simple-cta { margin-top:2.2rem; }
+    .simple-cta .btn-nav { display:inline-block; padding:14px 28px; font-size:14px; }
   </style>
+  <link rel="stylesheet" href="../assets/css/site-chrome.css?v=1">
 </head>
 <body>
 
@@ -360,47 +365,93 @@
         <img src="../assets/logos/1.svg" alt="keelGTM" height="24" width="auto">
       </a>
       <div class="nav-links">
-        <a href="../index.html">Home</a>
-        <a href="playbook.html" style="color:#e1dfdb;">Playbook</a>
+        <div class="nav-drop">
+          <button type="button" aria-expanded="false">What I Build <svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M2 3.5l3 3 3-3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <div class="nav-menu">
+            <a href="../pages/forward-deployed-gtm-engineering.html" class="nav-core">Forward-deployed GTM engineering<small>Your own GTM engineer, without the hire.</small></a>
+            <span class="nav-menu-label">Built inside it</span>
+            <a href="../pages/tam-mapping.html">TAM mapping</a>
+            <a href="../pages/outbound-systems.html">Outbound systems</a>
+            <a href="../pages/crm-build.html">CRM build and cleanup</a>
+            <a href="../pages/custom-ai-agents.html">Custom AI agents</a>
+            <a href="../pages/live-reporting.html">Live reporting</a>
+          </div>
+        </div>
+        <a href="../index.html#process">Process</a>
+        <a href="../pages/pricing.html">Pricing</a>
+        <a href="../pages/case-studies.html" class="current">Case studies</a>
+        <a href="../pages/blog.html">Blog</a>
+        <a href="../index.html#team">About</a>
       </div>
-      <a href="https://cal.com/chehan-karunaratne/30min" class="btn-nav" target="_blank">Book a Call</a>
+      <div class="nav-right">
+        <a href="https://cal.com/chehan-karunaratne/30min" class="btn-nav" target="_blank">Book a Call</a>
+        <button type="button" class="nav-burger" aria-expanded="false" aria-label="Open menu"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+    <div class="nav-panel">
+        <a href="../pages/forward-deployed-gtm-engineering.html" class="nav-core">Forward-deployed GTM engineering<small>Your own GTM engineer, without the hire.</small></a>
+        <div class="nav-sub">
+          <a href="../pages/tam-mapping.html">TAM mapping</a>
+          <a href="../pages/outbound-systems.html">Outbound systems</a>
+          <a href="../pages/crm-build.html">CRM build and cleanup</a>
+          <a href="../pages/custom-ai-agents.html">Custom AI agents</a>
+          <a href="../pages/live-reporting.html">Live reporting</a>
+        </div>
+        <hr>
+        <a href="../index.html#process">Process</a>
+        <a href="../pages/pricing.html">Pricing</a>
+        <a href="../pages/case-studies.html" class="current">Case studies</a>
+        <a href="../pages/blog.html">Blog</a>
+        <a href="../index.html#team">About</a>
+        <a href="https://cal.com/chehan-karunaratne/30min" class="btn-nav" target="_blank">Book a Call</a>
     </div>
   </nav>
 
   <section class="hero playbook-hero">
     <div class="hero-content">
-      <span class="hero-label">Play Books</span>
-      <h1>What we know.<br>How we <em>build.</em></h1>
-      <p>Frameworks, principles, and real thinking from inside the work.</p>
+      <span class="hero-label">Case studies</span>
+      <h1>Real builds.<br>Real <em>numbers.</em></h1>
+      <p>Full write-ups go up here as each client signs off on sharing them. Book a call and I will walk you through recent builds.</p>
+      <div class="simple-cta"><a href="https://cal.com/chehan-karunaratne/30min" class="btn-nav" target="_blank">Book a 30 minute call</a></div>
     </div>
   </section>
 
-  <section class="collections">
-    <div class="collections-inner">
-      <a href="abm-series.html" class="collection-item">
-        <div class="collection-left">
-          <span class="collection-label">The Series</span>
-          <h2 class="collection-title">ABM principles that make high-volume outbound actually work.</h2>
-          <p class="collection-descriptor">How ABM thinks about targeting, timing, and messaging — and what it means for anyone running outbound at scale.</p>
-        </div>
-        <div class="collection-right">
-          <div class="collection-count">
-            10 entries<br><span class="collection-count-sub">1 live</span>
-          </div>
-          <span class="collection-arrow">→</span>
-        </div>
-      </a>
-    </div>
-  </section>
-
-  <footer>
-    <div class="footer-inner">
-      <img src="../assets/logos/1.svg" alt="keelGTM" height="38" width="auto">
-      <span class="footer-tagline">Just keel it<span class="orange-dot">.</span></span>
-      <div class="footer-links">
-        <a href="https://www.linkedin.com/company/keelgtm/" target="_blank">LinkedIn</a>
-        <a href="mailto:chehan@keelgtm.com">chehan@keelgtm.com</a>
+  <footer class="site-foot">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <img src="../assets/logos/1.svg" alt="keelGTM">
+        <p>Forward-deployed GTM engineering for Australian B2B teams. I build the systems your revenue team runs on.</p>
+        <a href="https://cal.com/chehan-karunaratne/30min" class="btn-nav" target="_blank">Book a Call</a>
       </div>
+      <div class="foot-cols">
+        <div class="foot-col">
+          <h3>What I Build</h3>
+          <a href="../pages/forward-deployed-gtm-engineering.html" class="foot-core">Forward-deployed GTM engineering</a>
+          <a href="../pages/tam-mapping.html">TAM mapping</a>
+          <a href="../pages/outbound-systems.html">Outbound systems</a>
+          <a href="../pages/crm-build.html">CRM build and cleanup</a>
+          <a href="../pages/custom-ai-agents.html">Custom AI agents</a>
+          <a href="../pages/live-reporting.html">Live reporting</a>
+        </div>
+        <div class="foot-col">
+          <h3>Company</h3>
+          <a href="../index.html#process">Process</a>
+          <a href="../pages/pricing.html">Pricing</a>
+          <a href="../pages/case-studies.html">Case studies</a>
+          <a href="../pages/blog.html">Blog</a>
+          <a href="../index.html#team">About</a>
+        </div>
+        <div class="foot-col">
+          <h3>Contact</h3>
+          <a href="https://cal.com/chehan-karunaratne/30min" target="_blank">Book a call</a>
+          <a href="mailto:chehan@keelgtm.com">chehan@keelgtm.com</a>
+          <a href="https://www.linkedin.com/company/keelgtm/" target="_blank">LinkedIn</a>
+        </div>
+      </div>
+    </div>
+    <div class="foot-base">
+      <span>&copy; 2026 keelGTM</span>
+      <span class="footer-tagline">Just keel it<span class="orange-dot">.</span></span>
     </div>
   </footer>
 
@@ -450,7 +501,7 @@
         const xStart = (W - xGap * cols) / 2;
         const yStart = (H - yGap * rows) / 2;
 
-        // Line colors — all warm mahogany tones matching #291001 palette
+        // Line colors: all warm mahogany tones matching #291001 palette
         const colors = [
           'rgba(80, 35, 8, 0.55)',
           'rgba(65, 28, 6, 0.45)',
@@ -592,6 +643,6 @@
     gsap.fromTo(".hero h1",      {opacity:0, y:60}, {opacity:1, y:0, duration:1.2, ease:"power3.out", delay:0.5});
     gsap.fromTo(".hero p",       {opacity:0, y:30}, {opacity:1, y:0, duration:1,   ease:"power3.out", delay:0.8});
   </script>
-
+  <script src="../assets/js/site-nav.js?v=1"></script>
 </body>
 </html>

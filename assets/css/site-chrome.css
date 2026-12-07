@@ -1,0 +1,84 @@
+/* Shared nav and footer for every page. Markup comes from tools/build_site_chrome.py. */
+
+/* NAV LINKS */
+.nav-links a.current { color:#e1dfdb; }
+
+/* WHAT I BUILD DROPDOWN */
+.nav-drop { position:relative; }
+.nav-drop > button {
+  font:500 13px 'Inter',sans-serif; color:rgba(225,223,219,0.6); background:none; border:0; cursor:pointer;
+  display:flex; align-items:center; gap:6px; padding:0;
+}
+.nav-drop > button:hover, .nav-drop.open > button { color:#e1dfdb; }
+.nav-drop > button svg { transition:transform .2s; }
+.nav-drop.open > button svg { transform:rotate(180deg); }
+.nav-menu {
+  position:absolute; top:calc(100% + 22px); left:50%; transform:translate(-50%,6px);
+  width:320px; padding:10px; border-radius:16px;
+  background:rgba(41,16,1,0.97); border:1px solid rgba(225,223,219,0.12);
+  box-shadow:0 20px 50px rgba(0,0,0,0.5);
+  opacity:0; visibility:hidden; transition:opacity .2s, transform .2s, visibility .2s;
+}
+.nav-drop.open .nav-menu { opacity:1; visibility:visible; transform:translate(-50%,0); }
+.nav-menu a { display:block; white-space:nowrap; padding:10px 14px; border-radius:10px; font-size:14px; color:rgba(225,223,219,0.75) !important; }
+.nav-menu a:hover { background:rgba(225,223,219,0.06); color:#e1dfdb !important; }
+.nav-menu a.current { color:#ff5930 !important; }
+/* Forward-deployed GTM engineering is the core offer; the rest sit under it. */
+.nav-menu a.nav-core { padding:12px 14px; background:rgba(255,89,48,0.07); border:1px solid rgba(255,89,48,0.22); color:#e1dfdb !important; font-weight:600; white-space:normal; }
+.nav-menu a.nav-core small { display:block; margin-top:3px; font-size:12px; font-weight:400; color:rgba(225,223,219,0.6); }
+.nav-menu a.nav-core:hover { background:rgba(255,89,48,0.12); }
+.nav-menu-label { display:block; padding:12px 14px 4px; font-size:10px; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:rgba(225,223,219,0.35); }
+
+/* PHONE MENU */
+.nav-burger { display:none; }
+.nav-panel { display:none; }
+@media (max-width: 768px) {
+  .nav-right { display:flex; align-items:center; gap:8px; }
+  .nav-burger {
+    display:flex; flex-direction:column; justify-content:center; gap:5px;
+    width:42px; height:42px; padding:0 11px; border-radius:999px; cursor:pointer;
+    background:rgba(225,223,219,0.06); border:1px solid rgba(225,223,219,0.12);
+  }
+  .nav-burger span { display:block; height:1.5px; background:#e1dfdb; border-radius:2px; transition:transform .25s, opacity .2s; }
+  .nav-open .nav-burger span:nth-child(1) { transform:translateY(6.5px) rotate(45deg); }
+  .nav-open .nav-burger span:nth-child(2) { opacity:0; }
+  .nav-open .nav-burger span:nth-child(3) { transform:translateY(-6.5px) rotate(-45deg); }
+  .nav-panel {
+    display:block; position:absolute; left:0; right:0; top:calc(100% + 10px);
+    max-height:calc(100svh - 100px); overflow-y:auto; overscroll-behavior:contain;
+    padding:14px; border-radius:20px; z-index:1000;
+    background:rgba(41,16,1,0.98); border:1px solid rgba(225,223,219,0.12);
+    box-shadow:0 24px 60px rgba(0,0,0,0.55);
+    opacity:0; visibility:hidden; transform:translateY(-8px);
+    transition:opacity .2s, transform .2s, visibility .2s;
+  }
+  .nav-open .nav-panel { opacity:1; visibility:visible; transform:none; }
+  .nav-panel a { display:block; padding:12px 12px; border-radius:10px; font-size:16px; font-weight:500; color:rgba(225,223,219,0.85); text-decoration:none; }
+  .nav-panel a:active, .nav-panel a.current { color:#ff5930; }
+  .nav-panel .nav-core { background:rgba(255,89,48,0.07); border:1px solid rgba(255,89,48,0.22); color:#e1dfdb; font-weight:600; }
+  .nav-panel .nav-core small { display:block; margin-top:3px; font-size:13px; font-weight:400; color:rgba(225,223,219,0.6); }
+  .nav-panel .nav-sub a { padding:9px 12px 9px 24px; font-size:15px; color:rgba(225,223,219,0.65); }
+  .nav-panel hr { border:0; border-top:1px solid rgba(225,223,219,0.1); margin:10px 0; }
+  .nav-panel .btn-nav { display:block; text-align:center; margin-top:10px; padding:14px; font-size:15px; color:#291001; }
+}
+
+/* FOOTER */
+footer.site-foot { padding:72px 6vw 32px; }
+.foot-top { display:flex; justify-content:space-between; align-items:flex-start; gap:40px; flex-wrap:wrap; padding-bottom:48px; border-bottom:1px solid rgba(225,223,219,0.08); }
+.foot-brand img { display:block; height:34px; width:auto; }
+.foot-brand p { margin-top:16px; max-width:300px; font-size:14px; line-height:1.6; color:rgba(225,223,219,0.55); }
+.foot-brand .btn-nav { display:inline-block; margin-top:20px; }
+.foot-cols { display:grid; grid-template-columns:repeat(3, auto); gap:56px; }
+.foot-col h3 { font:700 11px 'Inter',sans-serif; letter-spacing:0.14em; text-transform:uppercase; color:rgba(225,223,219,0.35); margin-bottom:16px; }
+.foot-col a { display:block; padding:5px 0; font-size:14px; color:rgba(225,223,219,0.7); text-decoration:none; transition:color .2s; }
+.foot-col a:hover { color:#e1dfdb; }
+.foot-col a.foot-core { color:#ff5930; }
+.foot-base { display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap; padding-top:24px; font-size:12px; color:rgba(225,223,219,0.35); }
+.foot-base .footer-tagline { font-family:'Playfair Display',serif; font-style:italic; font-size:0.95rem; }
+@media (max-width: 900px) {
+  .foot-cols { grid-template-columns:1fr 1fr; gap:32px 40px; width:100%; }
+}
+@media (max-width: 768px) {
+  footer.site-foot { padding:56px 5vw 28px; text-align:left; }
+  .foot-top { flex-direction:column; }
+}

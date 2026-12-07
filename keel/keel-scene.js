@@ -26,7 +26,7 @@
   // text counts only where the letters actually are.
   var BOXES = '.nav-inner, .hero-pill, .hero-form, .hero-chips, .hero-watch, .hero-social-proof, ' +
     '.problem-header-card, .problem-col-track-wrap, .wib-stage, .wib-head, .wib-list, .craft-card, .stack-stage, ' +
-    '.marquee-track, .team-card, .about-copy, .btn-cta, .footer-inner';
+    '.marquee-track, .team-card, .about-copy, .btn-cta, .foot-top, .foot-base';
   var TEXT = '.hero h1, .hero > p, .section-label, .section h2, #cta p';
   var MAX_RECTS = 16;
 

@@ -36,9 +36,20 @@
     function measure(vw, vh, portrait) {
       vw = vw || window.innerWidth; vh = vh || window.innerHeight;
       var end = Math.max(1, document.documentElement.scrollHeight - vh);
-      var raw = portrait ? portraitRoute(vw, vh, end) : wideRoute(vh, end);
+      // The voyage ends when the footer starts to show. Past that the ship rides up
+      // with the last section, so it never sits on the footer links.
+      var foot = document.querySelector('footer');
+      var dock = foot ? Math.max(1, Math.min(end, foot.getBoundingClientRect().top + window.pageYOffset - vh)) : end;
+      var raw = portrait ? portraitRoute(vw, vh, dock) : wideRoute(vh, dock);
       keys = [];
       if (!raw) return;
+      if (end - dock > 120) {
+        var moored = raw[raw.length - 1];
+        var away = {};
+        for (var p in moored[1]) away[p] = moored[1][p];
+        away.y = moored[1].y - (end - dock) / vh;
+        raw.push([end + 1, away]);
+      }
       var last = -1e9;
       raw.forEach(function (r) {
         var k = { at: Math.max(r[0], last + 60) };
