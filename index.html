@@ -464,6 +464,21 @@
     .split-left h2 { position:sticky; top:130px; margin-bottom:0; }
     .split-right { display:flex; flex-direction:column; }
 
+    /* Stacked cards: border drawn on a layer that follows the trimmed edge (see keel/card-stack.js) */
+    .pain-point, .stack-card { --cut: 0px; border-color: transparent !important; }
+    .pain-point::after, .stack-card::after {
+      content: '';
+      position: absolute;
+      left: 0; right: 0; top: 0;
+      bottom: var(--cut);
+      border: 1px solid rgba(225,223,219,0.1);
+      border-radius: 16px;
+      pointer-events: none;
+      z-index: 2;
+      transition: border-color 0.3s ease;
+    }
+    .pain-point:hover::after { border-color: rgba(225,223,219,0.16); }
+
     /* PAIN POINTS */
     .pain-point {
       padding: 3rem;
@@ -603,7 +618,7 @@
     }
     .pain-cards-track { position: absolute; inset: 0; }
     @media (min-width: 769px) {
-      .problem-columns { align-content: center; }
+      .problem-columns { align-content: start; }
       .problem-col-track-wrap { flex: 0 0 auto; height: min(46vh, 420px); }
       .stack-cards-wrap { flex: 0 0 auto; height: min(62vh, 560px); }
       .stack-card-inner { min-height: 0; padding: 2.5rem 0; }
@@ -3103,7 +3118,7 @@
   <script src="keel/keel-sea.js?v=9"></script>
   <script src="keel/keel-journey.js?v=9"></script>
   <script src="keel/keel-scene.js?v=10"></script>
-  <script src="keel/card-stack.js?v=9"></script>
+  <script src="keel/card-stack.js?v=10"></script>
 
 </body>
 </html>
