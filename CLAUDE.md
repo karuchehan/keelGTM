@@ -124,27 +124,37 @@ These rules apply to every single piece of copy written anywhere in this project
 
 ## Build quality rules (All Code Is Slop)
 
-Source: Lauren Tan, "All Code Is Slop (Except Mine)". Same rules live in each operator's `~/.claude/CLAUDE.md`; this copy makes them travel with the repo.
+Sources: Lauren Tan, "All Code Is Slop (Except Mine)", and the "5 new rules" video on the same talk. Project rules win where they conflict.
 
 **Trust order: push every check as high up this list as it will go.**
 1. Codebase: change the API, structure or folder layout so the mistake can't be written.
 2. Static checks: types, lint rules, tests, CI. Deterministic, run every time.
-3. Verification: run the real thing and capture proof (screenshot, output, log).
+3. Verification: use the real thing and capture proof.
 4. Prose: rules and skills, only for calls that still need judgment.
 5. Human review: last resort.
 
-**Before calling a change done**
-- Run this repo's gates (typecheck, lint, tests, build) and report the real output. Never call a change done on a red gate.
-- Verify behaviour, not just compilation: drive the feature that was asked for and show evidence. If it can't be verified, say so.
-- Restate the expected behaviour in one line and compare it with what was observed.
+**Rule 1. Done means proven.**
+- Before building, state what proof of "done" looks like (a screenshot of the working page, every link clicked, every number matched back to its source sheet). "Tests pass" alone is not proof.
+- Run the gates (typecheck, lint, tests, build) and report the real output. Never call work done on a red gate. If it can't be verified, say so.
 
-**When the operator corrects the agent**
-- Fix the instance, then propose the lint rule, type, test or API change that stops it recurring. Add it to this repo.
+**Rule 2. Use it like a real person would.**
+- Drive the actual feature, open the actual deck/PDF/sheet, run one real example of an automation end to end, and show what came out.
+
+**Rule 3. The builder doesn't grade its own work.**
+- Agents rate their own work too kindly. For anything non-trivial, finish with `/verify-handoff` so a fresh session runs `/verify`, or use `/code-review`.
+- Green CI is not proof on its own: check that tests assert the asked behaviour, not just echo the code.
+
+**Rule 4. One-way doors get a human look or a hard block.**
+- Sending (email, Slack, Apollo), deleting, paying, publishing, deploying and writing to live/prod data can't be undone. Never do them without the user's explicit go for that exact action.
+- Two-way doors (code on a branch, drafts, local files) can be left to the checks.
+
+**Rule 5. Every correction becomes a check.**
+- When the user corrects you, fix the instance, then propose the lint rule, type, test or API change that stops it recurring, and add it to that repo.
 - Write a prose rule only when no check can catch it.
 
-**Code is memory: don't plant bad patterns**
+**Code is memory: don't plant bad patterns.**
 - No workarounds that hide a design problem (`setTimeout(…, 0)`, blanket try/catch, `as any`, `eslint-disable`, blind retries). Fix the cause or flag it.
 - No comments that justify a workaround; the next agent copies whatever the code shows.
 - Copy good patterns only. When a bad pattern is spreading, flag it for cleanup.
 - Comments only where intent isn't obvious from the code.
-- No unsolicited Markdown files unless asked or this repo's rules require them.
+- No unsolicited Markdown files unless asked or the project's rules require them.
