@@ -1,4 +1,4 @@
-"""Write the short holding pages (Pricing, Case studies) from the blog shell.
+"""Write the short holding pages (Case studies) from the blog shell.
 
 Usage: cd tools && python3 build_simple_pages.py   (then run build_site_chrome.py)
 
@@ -12,14 +12,6 @@ from build_service_pages import ROOT
 CAL = 'https://cal.com/chehan-karunaratne/30min'
 
 PAGES = [
-    {
-        'slug': 'pricing',
-        'title': 'Pricing',
-        'meta': 'Pricing for forward-deployed GTM engineering with keelGTM.',
-        'label': 'Pricing',
-        'h1': 'Clear pricing.<br>No <em>surprises.</em>',
-        'p': 'Published pricing goes up here soon. Book a 30 minute call and I will give you a number on the call.',
-    },
     {
         'slug': 'case-studies',
         'title': 'Case studies',

@@ -142,7 +142,7 @@
       }
 
       var g1 = gap('.hero-bottom', '.problem-header-card');
-      var g2 = gap('.problem-columns', '#offerings .section-label');
+      var g2 = gap('.problem-columns', '.wib-head h2');
       var g3 = gap('.wib', '#craft .section-label');
       var g4 = gap('.craft-grid', '.stack-pin-wrap .section-label');
       var g5 = gap('.stack-stage', '#team .section-label');

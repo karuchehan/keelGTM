@@ -1,5 +1,14 @@
 {
   "redirects": [
-    { "source": "/pages/playbook.html", "destination": "/pages/blog.html", "permanent": true }
+    {
+      "source": "/pages/playbook.html",
+      "destination": "/pages/blog.html",
+      "permanent": true
+    },
+    {
+      "source": "/pages/pricing.html",
+      "destination": "/",
+      "permanent": false
+    }
   ]
 }

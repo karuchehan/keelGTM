@@ -4,8 +4,9 @@ Usage: cd tools && python3 build_site_chrome.py
 
 Run it last, after build_service_pages.py and build_simple_pages.py, because
 those copy their shell from pages/blog.html. It replaces each page's
-<nav id="navbar"> and <footer> blocks, and links assets/css/site-chrome.css
-and assets/js/site-nav.js once per page.
+<nav id="navbar"> and <footer> blocks, links assets/css/site-chrome.css
+and assets/js/site-nav.js once per page, and sets every browser tab title to
+plain "keelGTM" (Chehan wants the same tab name on every page).
 """
 import glob
 import os
@@ -24,7 +25,6 @@ def links(p):
     home = p + 'index.html'
     return [
         ('process', home + '#process', 'Process'),
-        ('pricing', p + 'pages/pricing.html', 'Pricing'),
         ('case-studies', p + 'pages/case-studies.html', 'Case studies'),
         ('blog', p + 'pages/blog.html', 'Blog'),
         ('about', home + '#team', 'About'),
@@ -121,6 +121,7 @@ def apply(path):
         s, n = re.subn(pat, lambda m: block, s, count=1, flags=re.S)
         if n != 1:
             raise SystemExit('%s: no <%s> block found' % (rel, tag))
+    s = re.sub(r'<title>[^<]*</title>', '<title>keelGTM</title>', s, count=1)
     s = re.sub(r'\s*<link rel="stylesheet" href="[./]*assets/css/site-chrome\.css[^"]*">', '', s)
     s = re.sub(r'\s*<script src="[./]*assets/js/site-nav\.js[^"]*"></script>', '', s)
     s = s.replace('</head>', '  <link rel="stylesheet" href="%sassets/css/site-chrome.css?v=%d">\n</head>' % (p, CSS_V), 1)

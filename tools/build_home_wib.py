@@ -42,7 +42,6 @@ def section():
         charts += chart(svc, k == 0)
     return ('    <div class="wib">\n'
             '      <div class="wib-head">\n'
-            '        <span class="section-label">What I Build</span>\n'
             '        <h2>What I <em>Build.</em></h2>\n'
             '        <p class="wib-intro">Forward-deployed GTM engineering for Australian B2B teams. Six things I build, each with its own course.</p>\n'
             '      </div>\n'
